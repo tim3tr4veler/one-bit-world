@@ -4,6 +4,40 @@ A side-view 2D open-world pixel game in one HTML file. Walk, drive and fly betwe
 
 Open `index.html` in a browser to play. There is nothing to install or build.
 
+## Pictures
+
+### New York
+
+<p>
+  <img src="pictures/new-york-1.png" width="32%" alt="The Statue of Liberty from Battery Place">
+  <img src="pictures/new-york-2.png" width="32%" alt="The Flatiron Building">
+  <img src="pictures/new-york-3.png" width="32%" alt="Bow Bridge in Central Park">
+</p>
+
+### Baku
+
+<p>
+  <img src="pictures/baku-1.png" width="32%" alt="The Carpet Museum and the Flame Towers">
+  <img src="pictures/baku-2.png" width="32%" alt="The Flame Towers at night from the Bulvar">
+  <img src="pictures/baku-3.png" width="32%" alt="Maiden Tower in the Old City">
+</p>
+
+### Tokyo
+
+<p>
+  <img src="pictures/tokyo-1.png" width="32%" alt="Tokyo Tower">
+  <img src="pictures/tokyo-2.png" width="32%" alt="Senso-ji with Mount Fuji behind">
+  <img src="pictures/tokyo-3.png" width="32%" alt="The five-story pagoda at night">
+</p>
+
+### The same cities in two colors
+
+<p>
+  <img src="pictures/new-york-two-colors.png" width="32%" alt="New York in two colors">
+  <img src="pictures/baku-two-colors.png" width="32%" alt="Baku in two colors">
+  <img src="pictures/tokyo-two-colors.png" width="32%" alt="Tokyo in two colors">
+</p>
+
 ## Two versions in one
 
 Switch with Left or Right on the start screen, or press **C** while playing:
