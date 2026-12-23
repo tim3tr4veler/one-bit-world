@@ -2,6 +2,14 @@
 
 The version number is also on the start screen of the game, in the top right corner.
 
+## 2.0.3 (23 December 2026)
+
+- World map: every city keeps a fixed place for its name, so names no longer appear and disappear
+- World map: closer zoom, your own city in green, better mountains and Caspian Sea
+- With speech set to Local, people in every city now answer in their own language, taxi drivers too
+- Chinese in Wenchang and Russian in Vostochny
+- Cities visited in older versions count on the world map
+
 ## 2.0 (23 December 2026)
 
 [Files of this version](https://github.com/tim3tr4veler/one-bit-world/tree/224c1a7)
