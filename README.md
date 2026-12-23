@@ -2,7 +2,7 @@
 
 A side-view 2D open-world pixel game in one HTML file. Walk, drive, ride and fly between 66 cities, starting in New York, then take a rocket to the Moon and Mars.
 
-**Version 2.0** ([what changed](CHANGELOG.md), [all versions](https://github.com/tim3tr4veler/one-bit-world/tags))
+**Version 2.0** · [all versions and what changed](CHANGELOG.md)
 
 Open `index.html` in a browser to play. There is nothing to install or build.
 

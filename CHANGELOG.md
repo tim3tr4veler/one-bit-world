@@ -4,6 +4,8 @@ The version number is also on the start screen of the game, in the top right cor
 
 ## 2.0 (23 December 2026)
 
+[Files of this version](https://github.com/tim3tr4veler/one-bit-world/tree/224c1a7)
+
 **New places**
 - 28 new cities, 66 in total: Krakow, Yerevan, Munich, Marseille, Ankara, Lisbon, Madrid, Lyon, Frankfurt, Hamburg, Edinburgh, Copenhagen, Stockholm, Oslo, Helsinki, Kyiv, Doha, Mecca, Shenzhen, Guangzhou, Singapore, Ho Chi Minh, Hanoi, Manila, Cape Town, Washington DC, Ottawa and Honolulu
 - Beijing has eight more streets, from the universities to the flea market
@@ -28,6 +30,8 @@ Saved games from older versions keep working.
 
 ## 1.1
 
+[Files of this version](https://github.com/tim3tr4veler/one-bit-world/tree/b9d3418)
+
 - 32-bit color
 - 12 streets and 3 avenues in each of the newer cities
 - Trams, buses, metro and ferries on their own lines
@@ -35,5 +39,7 @@ Saved games from older versions keep working.
 - A different airport for every city
 
 ## 1.0
+
+[Files of this version](https://github.com/tim3tr4veler/one-bit-world/tree/8551353)
 
 - 38 cities in two colors and 16-bit color
