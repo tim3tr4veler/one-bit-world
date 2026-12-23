@@ -2,6 +2,11 @@
 
 The version number is also on the start screen of the game, in the top right corner.
 
+## 2.1 (24 December 2026)
+
+- Nintendo 3DS version: `.cia` and `.3dsx`, in stereo 3D, with the map on the touch screen
+- City maps and world map: more zoom steps (wheel, pinch, + and -) and a camera you can move (drag or WASD)
+
 ## 2.0.3 (23 December 2026)
 
 - World map: every city keeps a fixed place for its name, so names no longer appear and disappear

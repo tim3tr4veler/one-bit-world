@@ -2,9 +2,10 @@
 
 A side-view 2D open-world pixel game in one HTML file. Walk, drive, ride and fly between 66 cities, starting in New York, then take a rocket to the Moon and Mars.
 
-**Version 2.0.3** · [all versions and what changed](CHANGELOG.md)
+**Version 2.1** · [all versions and what changed](CHANGELOG.md)
 
-Open `index.html` in a browser to play. There is nothing to install or build.
+- **Browser:** open `index.html`. There is nothing to install or build.
+- **Nintendo 3DS:** a separate version for modded consoles, see [below](#nintendo-3ds).
 
 ## Pictures
 
@@ -74,6 +75,36 @@ Open `index.html` in a browser to play. There is nothing to install or build.
   <img src="pictures/tokyo-two-colors.png" width="32%" alt="Tokyo in two colors">
 </p>
 
+## Nintendo 3DS
+
+<p>
+  <img src="pictures/3ds-tokyo.png" width="32%" alt="Tokyo on the two screens of the 3DS">
+  <img src="pictures/3ds-baku.png" width="32%" alt="Baku at night on the 3DS">
+  <img src="pictures/3ds-moon.png" width="32%" alt="The Moon on the 3DS">
+</p>
+
+The same cities, streets, rooms, transport and quests, written again in C for the 3DS. The street is on the upper screen in stereo 3D, the map is on the touch screen: touch a place and the game shows the way, or takes you there by taxi. Tested on an original 3DS LL (XL).
+
+You need a modded console. Get the files from [Releases](https://github.com/tim3tr4veler/one-bit-world/releases):
+
+- `.cia`: install with FBI, it then shows on the HOME menu
+- `.3dsx`: copy to the `3ds` folder of the SD card and open it from the Homebrew Launcher
+
+No sound? Dump the DSP firmware once: Rosalina menu (L + Down + Select) > Miscellaneous options.
+
+| Button | Action |
+|---|---|
+| Pad | Walk and drive, Up and Down for stairs and turning into a street |
+| A | Talk, open, get in and out |
+| B | Jump, or back |
+| Y | Horn |
+| X | Move around the map with the pad |
+| L and R | Zoom the map |
+| Touch | Pick a place, drag the map |
+| Start, Select | Menu, local or English speech |
+
+The game saves to `3ds/one-bit-world` on the SD card. The source is in [`3ds/`](3ds): run `3ds/toolchain.sh` once, then `3ds/build.sh`.
+
 ## What is in it
 
 - 66 cities. The 63 newer ones each have 12 named streets, 3 avenues, their own houses, landmarks and airport
@@ -97,7 +128,9 @@ Switch with Left or Right on the start screen, or press **C** while playing: 1-b
 | Key | Action |
 |---|---|
 | Arrows or WASD | Move |
-| Space | Jump (on the map: zoom) |
+| Space | Jump |
+| Wheel, pinch, + and - | Zoom the maps |
+| Drag, or WASD on a map | Move the map |
 | E or Enter | Use, talk, get on and off |
 | Down, next to a taxi | Be driven somewhere |
 | M | Map (Up and Down: places, transport, list of sights) |
@@ -110,6 +143,8 @@ The game saves in the browser.
 
 ## Credits
 
+- Code, pictures and texts made with Claude, an AI by Anthropic
 - Chinese, Japanese and Korean characters: [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) by TakWolf, SIL Open Font License 1.1 (see `licenses/`)
 - City maps: drawn by hand, simplified, after OpenStreetMap
 - World map land shapes: [global-land-mask](https://github.com/toddkarin/global-land-mask) by Todd Karin, from the NOAA GLOBE elevation data
+- 3DS version: [libctru](https://github.com/devkitPro/libctru) and 3dstools by devkitPro, [zlib](https://zlib.net), [makerom](https://github.com/3DSGuy/Project_CTR) and bannertool. Tested with the [Azahar](https://github.com/azahar-emu/azahar) emulator
