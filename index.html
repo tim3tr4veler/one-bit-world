@@ -5,7 +5,7 @@
 <title>One-bit World</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="One-bit World">
-<meta property="og:description" content="A pixel open-world game with 38 cities, from 1-bit to HD.">
+<meta property="og:description" content="A pixel open-world game with 66 cities, from 1-bit to HD.">
 <meta property="og:url" content="https://tim3tr4veler.github.io/one-bit-world/">
 <meta property="og:image" content="https://tim3tr4veler.github.io/one-bit-world/pictures/thumbnail.png">
 <meta property="og:image:width" content="1280">
@@ -13,57 +13,177 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="claude:search" content="A side-view 2D open-world pixel game in only two colors, that starts in a small stylized New York with all five boroughs and dozens of landmarks, a walkable Central Park and Chinatown, and flights to Baku, Beijing, Tokyo with Akihabara, London, Paris, Rome, Rio, Shanghai, Cairo, Barcelona and more cities, chosen on a spinning globe. You walk streets, avenues and bridges, turn corners, enter buildings, use stairs and lifts, climb to rooftops, drive a taxi for fares or borrow other cars, take the subway and run errands. Seasons and day or night change by themselves or by button. The light color can be changed to any color. It looks like an old handheld console on a taxi-yellow page. A retro 1-bit city adventure in the style of monochrome handheld games.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211e17">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;800&display=swap">
+<script>// arrows on the screen: phones, tablets and small windows get them; the Menu can force them on or off
+let fingers=false;const wantPad=t=>t==='on'||t!=='off'&&(fingers||matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&innerWidth<=1100||innerWidth<=700);
+document.documentElement.classList.toggle('touch',wantPad());try{const c=JSON.parse(localStorage.getItem('onebitcon')),d=document.documentElement.dataset;if(c){d.con=c.c;d.pad=c.p;d.hand=c.h;document.documentElement.classList.toggle('touch',wantPad(c.t))}}catch{}</script>
 <style>
-:root{color-scheme:light;--cab:#f7c325;--ink:#17150f;--red:#d8321f}
+:root{color-scheme:light;--cab:#f7c325;--ink:#17150f;--red:#d8321f;--shell:#211e17;--key:#3d382b;--cream:#f3ead0;--pad:14px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--cab);color:var(--ink);font:500 16px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:14px 16px 0}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-canvas{outline:0}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+body{margin:0;background:var(--cab);color:var(--ink);font:500 16px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+canvas{outline:0;touch-action:none;display:block;width:100%;aspect-ratio:160/128;image-rendering:pixelated;background:#000}
+:is(button,summary,input):focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.05;font-weight:800;margin:0}
+/* with a keyboard: the game is as big as the window allows, the buttons sit on top */
+#app{display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center;width:min(100% - 32px,calc((100dvh - 150px)*1.25 + 32px),1100px);min-width:min(100% - 32px,320px);margin:0 auto;padding-top:14px}
+.screen{grid-column:1/-1;background:var(--shell);border-radius:18px;padding:16px;box-shadow:inset 0 2px 0 #4a4536,0 8px 0 #c89a10}
+.screen canvas{border-radius:4px}
+.sys{display:flex;gap:8px;order:-1}h1{order:-2}
+.sys button{min-height:44px;padding:4px 18px;border-radius:22px;background:var(--ink);color:var(--cream);font-weight:800;font-size:15px;white-space:nowrap}
+.sys button:hover{background:#3a3528}
+.d,.ab{display:none}
+.keys{margin:22px auto 18px;width:fit-content;max-width:calc(100% - 32px);font-size:15px;text-align:center}
+.keys kbd,.help kbd{font:inherit;font-weight:800}
+/* with fingers: the whole phone is the console */
+.touch,.touch body{overscroll-behavior:none;background:var(--shell)}
+.touch body{position:fixed;inset:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.touch :is(h1,.keys){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.touch #app{width:100%;min-width:0;height:100%;margin:0;gap:0;
+ --free:calc(100dvh - var(--safe-t) - var(--safe-b));--sys:52px;--dp:clamp(132px,min(46vw,var(--free) - 80vw - var(--sys) - 44px),216px);
+ padding:var(--safe-t) 0 var(--safe-b);grid-template:auto calc(var(--sys) + 12px) minmax(0,1fr)/1fr 1fr;justify-items:center;touch-action:none}
+.touch .screen{background:none;box-shadow:none;border-radius:0;padding:0;order:0;width:min(100vw,calc((var(--free) - var(--sys) - 172px)*1.25))}
+.touch .screen canvas{border-radius:0}
+.touch .sys{grid-column:1/-1;order:0;width:100%;max-width:560px;padding:0 var(--pad);gap:8px;align-self:end}
+.touch .sys button{flex:1;min-height:var(--sys);border-radius:14px;background:var(--key);font-size:16px;touch-action:none}
+.touch .d{display:grid;position:relative;grid-template:repeat(3,1fr)/repeat(3,1fr);width:var(--dp);height:var(--dp);touch-action:none}
+.d::before{content:"";grid-area:2/2;background:var(--key)}
+.d button{background:var(--key);color:var(--cream);display:grid;place-items:center;pointer-events:none}
+.d button::before{content:"";width:34%;aspect-ratio:1.3;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.d .u{grid-area:1/2;border-radius:14px 14px 0 0}.d .l{grid-area:2/1;border-radius:14px 0 0 14px}.d .r{grid-area:2/3;border-radius:0 14px 14px 0}.d .n{grid-area:3/2;border-radius:0 0 14px 14px}
+.d .l::before{rotate:-90deg}.d .r::before{rotate:90deg}.d .n::before{rotate:180deg}
+.d .hint{color:var(--cab)}
+.d .on{background:#6a6148}
+.touch .ab{display:block;position:relative;width:var(--dp);height:var(--dp);touch-action:none}
+.ab button{position:absolute;display:grid;place-items:center;border-radius:50%;font-weight:800;line-height:1.1;text-align:center;touch-action:none;overflow-wrap:anywhere}
+.ab .a{right:0;top:0;width:58%;height:58%;background:var(--red);color:#fff;font-size:calc(var(--dp)*.1);padding:4px}
+.ab .j{left:0;bottom:0;width:48%;height:48%;background:var(--cab);color:var(--ink);font-size:calc(var(--dp)*.09)}
+.ab .a.idle{background:#7c2a20;color:#f0cfc8}
+.ab .on,.sys .on{filter:brightness(1.35)}.ab .on{scale:.95}
+.sys .idle{opacity:.45}
+/* a phone on its side: fingers left and right, the game in the middle */
+@media (orientation:landscape){
+.touch #app{--side:clamp(140px,21vw,230px);--dp:clamp(120px,min(var(--side) - 14px,var(--free) - 84px),200px);grid-template:auto minmax(0,1fr)/var(--side) minmax(0,1fr) var(--side);padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l)}
+.touch .screen{grid-area:1/2/3/3;width:min(100%,calc(var(--free)*1.25))}
+.touch .sys{display:contents}
+.touch .sys button{flex:none;min-height:46px;width:calc(var(--side) - 28px);margin-top:12px}
+.touch .sys [data-k=map]{grid-area:1/1}.touch .sys [data-k=book]{grid-area:1/3;justify-self:start;margin-left:14px;width:calc(var(--side)/2 - 18px)}.touch .sys #menu{grid-area:1/3;justify-self:end;margin-right:14px;width:calc(var(--side)/2 - 18px)}
+.touch .sys button{font-size:14px;padding:0 4px}
+.touch .d{grid-area:2/1;align-self:end;margin-bottom:14px}.touch .ab{grid-area:2/3;align-self:end;margin-bottom:14px}
+}
+/* settings */
+#set{max-width:100%;border:0;padding:0;margin:auto;width:min(480px,100%);max-height:min(100dvh,760px);border-radius:18px;background:#fff8e2;color:var(--ink);overflow:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+#set::backdrop{background:rgb(10 8 4/.45)}
+.touch #set{margin-bottom:0;border-radius:18px 18px 0 0;max-height:82dvh}
+#set header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--cab);padding:10px 10px 10px 18px}
+#set h2{margin:0;font-size:20px;line-height:1.2;font-weight:800}
+#set header button{min-height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:var(--cream);font-weight:800}
+.rows{padding:6px 18px calc(18px + var(--safe-b))}
+.row{padding:12px 0;border-bottom:1px solid #e6d9b0}
+.row h3{margin:0 0 8px;font-size:15px;font-weight:800;line-height:1.2}
+.seg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px}
+.seg button,.wide{min-height:44px;border-radius:10px;background:#ecdfb8;font-weight:800;font-size:15px;padding:4px}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--cab)}
+.tint{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;background:#ecdfb8;font-weight:800;font-size:15px;cursor:pointer}
+.tint input{appearance:none;-webkit-appearance:none;width:26px;height:26px;padding:0;border:2px solid var(--ink);border-radius:50%;background:none;overflow:hidden;cursor:pointer}
+.tint input::-webkit-color-swatch-wrapper{padding:0}.tint input::-webkit-color-swatch{border:0}.tint input::-moz-color-swatch{border:0}
+.wide{width:100%}
+.help ul{margin:0;padding-left:18px}.help li{margin:4px 0}
+.note{margin:8px 0 0;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.pad .ab button[data-k=book]{background:#a8742c}@media(max-width:480px){.pad{gap:6px}.d{grid-template-columns:repeat(3,40px)!important}.pad .ab{gap:4px}.pad .ab button{width:50px;height:50px;font-size:12px}}
+/* consoles: one block of colors each, and the shape of arrows and buttons */
+:root,[data-con=taxi]{--page:#f7c325;--edge:#c89a10;--shell:#211e17;--key:#3d382b;--kt:#f3ead0;--a:#d8321f;--at:#fff;--j:#f7c325;--jt:#17150f;--lit:#f7c325;--pat:none;--br:50%;--bz:0px;--line:transparent}
+[data-con=pocket]{--page:#b9dccb;--edge:#86b09c;--shell:#dbe8da;--key:#33504a;--kt:#e6f2ec;--a:#c9432e;--at:#fff;--j:#2b756e;--jt:#fff;--lit:#ffd75e;--bz:10px;--pat:none;--br:50%;--line:#b9cdbb}
+[data-con=fold]{--page:#b4caf6;--edge:#7f9bd6;--shell:#2a4a96;--key:#eef1fa;--kt:#1c2b58;--a:#eef1fa;--at:#b3202e;--j:#eef1fa;--jt:#17663a;--lit:#d0561a;--bz:8px;--pat:linear-gradient(#ffffff14,#0000 40%);--br:50%;--line:#1a3272}
+[data-con=arcade]{--page:#f6b5cf;--edge:#c9799a;--shell:#1a1428;--key:#33284e;--kt:#f4e9ff;--a:#ff3d63;--at:#24040c;--j:#33d0f5;--jt:#04222c;--lit:#ffd23f;--bz:0px;--pat:repeating-linear-gradient(115deg,#ff3d6330 0 14px,#0000 14px 60px,#33d0f526 60px 74px,#0000 74px 130px);--br:50%;--line:#ffd23f}
+[data-con=clear]{--page:#c9efe8;--edge:#8cc7bd;--shell:#3f9f97;--key:#0c403d;--kt:#d9fff9;--a:#ffd0dd;--at:#6b1030;--j:#fff0a6;--jt:#3f3300;--lit:#fff0a6;--bz:6px;--pat:linear-gradient(90deg,#0000 47%,#7fe0c455 47% 49%,#0000 49%) 0 0/44px 44px,linear-gradient(#0000 60%,#1c6f6855 60% 64%,#0000 64%) 0 0/88px 44px,radial-gradient(circle,#ffe08a66 3px,#0000 4px) 10px 8px/88px 88px;--br:50%;--line:#6fc9bf}
+[data-con=night]{--page:#cdd3de;--edge:#9aa3b4;--shell:#0f1115;--key:#252a34;--kt:#dfe6f2;--a:#252a34;--at:#86f5a6;--j:#252a34;--jt:#8cc8ff;--lit:#86f5a6;--bz:0px;--pat:none;--br:50%;--line:#2b313d}
+[data-con=block]{--page:#fbd3a6;--edge:#d99d5e;--shell:#e06f22;--key:#1e2a46;--kt:#ffe2bd;--a:#1e2a46;--at:#ffcf86;--j:#fff1d8;--jt:#1e2a46;--lit:#ffb545;--bz:10px;--pat:linear-gradient(#00000014 2px,#0000 2px) 0 0/100% 28px;--br:18%;--line:#b95513}
+[data-con=carpet]{--page:#f1dcae;--edge:#c5a765;--shell:#85202c;--key:#1b2a4c;--kt:#f4e3bd;--a:#e6ab35;--at:#2a1604;--j:#1c706d;--jt:#fff;--lit:#ffcf5c;--bz:10px;--pat:conic-gradient(from 45deg,#0000 75%,#1b2a4c66 0) 0 0/36px 36px,conic-gradient(from 45deg,#0000 75%,#1b2a4c66 0) 18px 18px/36px 36px,radial-gradient(#e6ab3580 3px,#0000 3.5px) 9px 0/18px 18px;--br:28%;--line:#e6ab35}
+body{background:var(--page)}
+.screen{background:var(--pat),var(--shell);box-shadow:0 8px 0 var(--edge)}
+#set header{background:var(--page)}
+.touch,.touch body{background:var(--shell)}.touch body{background:var(--pat),var(--shell)}
+.touch .screen{padding:var(--bz);border-bottom:3px solid var(--line)}
+.touch .sys button,.d button,.d::before{background:var(--key);color:var(--kt)}
+.d .hint{color:var(--lit)}.d .on{background:color-mix(in srgb,var(--key) 70%,var(--lit))}
+.ab button{border-radius:var(--br)}
+.ab .a{background:var(--a);color:var(--at)}.ab .j{background:var(--j);color:var(--jt)}
+.ab .a.idle{background:color-mix(in srgb,var(--a) 62%,var(--shell));color:var(--at)}
+.ab .on,.sys .on{filter:brightness(1.2)}
+.knob{display:none}
+/* four round keys */
+[data-pad=split] .d::before{display:none}
+[data-pad=split] .d button{border-radius:var(--br);margin:0}
+/* one round plate */
+[data-pad=disc] .d{border-radius:50%;background:var(--key)}
+[data-pad=disc] .d button{background:none}[data-pad=disc] .d::before{background:color-mix(in srgb,var(--key) 80%,var(--kt));border-radius:50%}
+[data-pad=disc] .d .on,[data-pad=stick] .d .on{background:none;color:var(--lit)}
+/* a stick that follows the thumb */
+[data-pad=stick] .d{border-radius:50%;background:color-mix(in srgb,var(--key) 60%,var(--shell))}
+[data-pad=stick] .d button{background:none;opacity:.75}[data-pad=stick] .d button::before{width:22%}
+[data-pad=stick] .d .u::before{align-self:start;margin-top:12%}[data-pad=stick] .d .n::before{align-self:end;margin-bottom:12%}[data-pad=stick] .d .l::before{justify-self:start;margin-left:12%}[data-pad=stick] .d .r::before{justify-self:end;margin-right:12%}
+[data-pad=stick] .d::before{display:none}
+[data-pad=stick] .knob{display:block;position:absolute;inset:23%;border-radius:50%;background:var(--key);border:3px solid color-mix(in srgb,var(--key) 60%,var(--kt));translate:calc(var(--sx,0)*1%) calc(var(--sy,0)*1%);pointer-events:none}
+/* small differences that make each one its own machine */
+[data-con=arcade][data-pad=stick] .knob{background:var(--a);border-color:#ff9db0;inset:28%}
+[data-con=arcade] .ab button{border:6px solid #0c0914;box-shadow:0 0 0 2px var(--key)}
+[data-con=night] .ab button{border:3px solid currentColor}
+[data-con=night] .sys button{border-radius:26px}
+[data-con=fold] .sys button{border-radius:26px}
+[data-con=fold].touch .screen{border-bottom:14px solid var(--line)}
+[data-con=block] .d .u,[data-con=block] .d .l,[data-con=block] .d .r,[data-con=block] .d .n{border-radius:18%}
+[data-con=block] .sys button{border-radius:6px}
+[data-con=carpet] .sys button{border-radius:6px;border:2px solid var(--line)}
+[data-con=carpet] .ab button{border:3px solid #f4e3bd}
+/* left hand on the buttons */
+[data-hand=left].touch .d{order:2}[data-hand=left].touch .ab{order:1}
+[data-hand=left] .ab .a{right:auto;left:0}[data-hand=left] .ab .j{left:auto;right:0}
+@media (orientation:landscape){[data-hand=left].touch .d{grid-area:2/3}[data-hand=left].touch .ab{grid-area:2/1}.touch .screen{border-bottom:0}[data-con=fold].touch .screen{border-bottom:0}}
+/* little consoles to pick from in the menu */
+.cons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cons button{display:grid;justify-items:center;gap:4px;padding:6px 2px;border-radius:12px;font-weight:800;font-size:14px;line-height:1.2;border:2px solid #0000}
+.cons button[aria-pressed=true]{border-color:var(--ink);background:#ecdfb8}
+.mini{position:relative;display:block;width:44px;height:60px;border-radius:7px;background:var(--pat),var(--shell);border:1px solid #0003}
+.mini::before{content:"";position:absolute;inset:4px 4px auto;height:28px;border-radius:2px;background:linear-gradient(#7cc4f4 60%,#5a5e68 0)}
+.mini::after{content:"";position:absolute;left:5px;bottom:7px;width:13px;height:13px;border-radius:var(--br);background:var(--key);box-shadow:12px 4px 0 -2px var(--j),20px -3px 0 -1px var(--a)}
+.cons button{background:none}
+:is([data-con=block],[data-con=carpet]) .ab .a{width:53%;height:53%}:is([data-con=block],[data-con=carpet]) .ab .j{width:44%;height:44%}
+.mini[data-con=night]{--a:#86f5a6;--j:#8cc8ff}
 </style>
 </head>
 <body>
-<style>
-main{width:min(100%,calc((100dvh - 300px)*1.25 + 40px),840px);min-width:min(100%,300px);flex:none}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-h1{font-size:clamp(24px,4.4vw,36px);line-height:1.05;font-weight:800;margin:0}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{min-height:44px;padding:4px 14px;border:2px solid var(--ink);background:none;border-radius:22px;font-weight:800;font-size:15px}
-.opts button{white-space:nowrap}
-[hidden]{display:none!important}
-.tint{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 8px;border:2px solid var(--ink);border-radius:22px;font-weight:800;font-size:15px;cursor:pointer}
-.tint:focus-within{outline:3px solid var(--red);outline-offset:2px}
-.tint input{appearance:none;-webkit-appearance:none;width:28px;height:28px;padding:0;border:2px solid var(--ink);border-radius:50%;background:none;overflow:hidden;cursor:pointer;outline:0}
-.tint input::-webkit-color-swatch-wrapper{padding:0}.tint input::-webkit-color-swatch{border:0}.tint input::-moz-color-swatch{border:0}
-.opts button:hover{background:var(--ink);color:var(--cab)}
-.unit{background:#211e17;border-radius:22px 22px 44px 22px;padding:20px 20px 16px;box-shadow:inset 0 2px 0 #4a4536,inset 0 -6px 0 #0d0b07,0 10px 0 #c89a10}
-canvas{touch-action:none;display:block;width:100%;aspect-ratio:160/128;image-rendering:pixelated;border-radius:4px;background:#000}
-.pad{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
-.d{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:44px 44px}
-.d button,.ab button{background:#3a3528;color:#f3ead0;border:0;border-radius:8px;font-weight:800}
-.d .u{grid-column:2}.d .l{grid-row:2}.d .n{grid-row:2;grid-column:2}.d .r{grid-row:2;grid-column:3}
-.ab{display:flex;gap:10px}
-.ab button{width:66px;height:66px;border-radius:50%;font-size:14px}
-.ab .a{background:var(--red);color:#fff}
-.pad button:active,.pad .on{filter:brightness(1.5)}
-@media(max-width:640px){main{width:min(100%,calc((100dvh - 350px)*1.25 + 40px),840px)}}
-@media(max-width:480px){.unit{padding:14px 12px 16px}.d{grid-template-columns:repeat(3,44px)}.ab{gap:6px}.ab button{width:54px;height:54px;font-size:13px;padding:0}}
-.keys{margin:22px 0 18px;max-width:840px;font-size:15px;text-align:center}
-</style>
-<main>
-<header><h1>One-bit World</h1><div class="opts"><button id="colb" type="button" title="Change the picture, from 1 bit to HD">Two colors</button><label class="tint"><input id="tint" type="color" value="#f3ecd8">Color</label><button id="pal" type="button">Paper</button><button id="snd" type="button">Sound on</button><button id="dn" type="button">Day</button><button id="sea" type="button">Winter</button><button id="loc" type="button">Speech: English</button></div></header>
-<div class="unit">
-<canvas id="c" width="160" height="128" tabindex="0" aria-label="Game screen"></canvas>
-<div class="pad">
-<div class="d"><button class="u" data-k="up" aria-label="Up">▲</button><button class="l" data-k="left" aria-label="Left">◀</button><button class="n" data-k="down" aria-label="Down">▼</button><button class="r" data-k="right" aria-label="Right">▶</button></div>
-<div class="ab"><button data-k="map">Map</button><button data-k="book">Jobs</button><button data-k="jump">Jump</button><button class="a" data-k="act">Use</button></div>
-</div></div>
+<main id="app">
+<h1>One-bit World</h1>
+<div class="screen"><canvas id="c" width="160" height="128" tabindex="0" aria-label="Game screen"></canvas></div>
+<div class="sys"><button type="button" data-k="map">Map</button><button type="button" data-k="book">Jobs</button><button type="button" id="menu" aria-haspopup="dialog">Menu</button></div>
+<div class="d"><button type="button" class="u" data-d="up" aria-label="Up"></button><button type="button" class="l" data-d="left" aria-label="Left"></button><button type="button" class="r" data-d="right" aria-label="Right"></button><button type="button" class="n" data-d="down" aria-label="Down"></button><i class="knob"></i></div>
+<div class="ab"><button type="button" class="j" data-k="jump">Jump</button><button type="button" class="a" data-k="act">Use</button></div>
 </main>
-<p class="keys"><b>Arrows or WASD</b> move, <b>Space</b> jump, <b>E</b> use or talk, <b>M</b> map (wheel, pinch or <b>+ -</b> to zoom, drag or <b>WASD</b> to move it), <b>J</b> notebook: jobs, your profession and big goals, <b>N</b> day or night, <b>R</b> season, trams, buses, ferries and the metro follow their lines: wait at a stop and board. <b>L</b> speech, <b>C</b> change the picture: 1, 2, 3, 4, 8, 16 or 32 bits, or HD. At a corner, <b>Up</b> turns onto the crossing road. Hold <b>Up</b> or <b>Down</b> on stairs and ladders. It saves in this browser.</p>
+<p class="keys"><kbd>Arrows</kbd> move &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>E</kbd> use or talk &nbsp; <kbd>M</kbd> map &nbsp; <kbd>J</kbd> jobs. Everything else is in the Menu.</p>
+<div hidden><button id="colb"></button><button id="pal"></button><button id="snd"></button><button id="dn"></button><button id="sea"></button><button id="loc"></button></div>
+<dialog id="set" aria-labelledby="seth">
+<header><h2 id="seth">Menu</h2><button type="button" id="setx">Play</button></header>
+<div class="rows">
+<div class="row"><h3>Console</h3><div class="cons" id="cons"></div></div>
+<div class="row"><h3>Arrows on the screen</h3><div class="seg" data-s="scr" style="--n:3"></div></div>
+<div class="row touchonly"><h3>Arrow style</h3><div class="seg" data-s="pad" style="--n:4"></div></div>
+<div class="row touchonly"><h3>Buttons on the</h3><div class="seg" data-s="hand" style="--n:2"></div></div>
+<div class="row"><h3>Picture</h3><div class="seg" data-s="ver" style="--n:4"></div></div>
+<div class="row" id="tintrow"><h3>Two-color look</h3><div class="seg" style="--n:4"><span data-s="pal" style="display:contents"></span><label class="tint"><input id="tint" type="color" value="#f3ecd8">Own</label></div></div>
+<div class="row"><h3>Season</h3><div class="seg" data-s="sea" style="--n:4"></div></div>
+<div class="row"><h3>Time</h3><div class="seg" data-s="day" style="--n:2"></div></div>
+<div class="row"><h3>People speak</h3><div class="seg" data-s="loc" style="--n:2"></div></div>
+<div class="row"><h3>Sound</h3><div class="seg" data-s="snd" style="--n:2"></div></div>
+<div class="row" id="fsrow" hidden><button type="button" class="wide" id="fs">Full screen</button></div>
+<div class="row help"><h3>How to play</h3><ul id="help"></ul></div>
+<div class="row"><button type="button" class="wide" id="upd">Get the newest version</button><p class="note"><span id="vno"></span> Your progress is saved in this browser and stays.</p></div>
+</div>
+</dialog>
 <script>
 {
 // ---------- screen: 160x128, one bit per pixel (same size as an ST7735) ----------
@@ -1948,7 +2068,7 @@ const boatView=()=>{const b=sea_;if(!b)return;OX=OY=0;cls();const t=clamp(b.n/43
 const blit2Hero=(x,y)=>{if(COL)BC=dude(0,1);blit(guy(0),x,y,0);BC=null};
 // ---------- the metro ride, station by station ----------
 const lineOrder=()=>{const Z=cityOf(S.st);return Z===1?[IST,NEFT,MAY,HAA,KOR]:stops()};
-const stName=s=>cityOf(s)?METRO[s]||METRO3[s]||ST[s][0]:ST[s][0];
+const stName=s=>RNAME[s]?RNAME[s]:cityOf(s)?METRO[s]||METRO3[s]||ST[s][0]:ST[s][0];
 let trip=null;const startTrain=()=>{const o=lineOrder(),a=o.indexOf(S.st),z=o.indexOf(stops()[sel]),d=z>a?1:-1,p=[];for(let i=a;;i+=d){p.push(o[i]);if(i===z)break}const per=p.length>5?70:100;trip={p,per,all:(p.length-1)*per+16};mode='train';train=trip.all};
 const MCOL=[0xd83a30,0x8a4ab0,0xc83a30],metroC=c=>c<3?MCOL[c]:[0x2f6fc0,0xe0452c,0xf0a020,0x3f9a5a,0x8a4ab0,0xd84a8a][hs(c,3)%6];
 const trainView=()=>{if(!trip)trip={p:[S.st,stops()[sel]],per:100,all:116};const c=cityOf(S.st),Z=townOf(S.st),{p,per,all}=trip,e=clamp(all-train-8,0,(p.length-1)*per-1),i=Math.floor(e/per),u=(e%per)/per,ez=clamp(u-Math.sin(u*2*Math.PI)/(2*Math.PI)*.9,0,1),D=(i+ez)*520,air=Z&&OPENAIR.test(Z.metro),mc=metroC(c);
@@ -1977,7 +2097,7 @@ const mapLines=(seg)=>{const c=cityOf(S.st),Ls=linesOf(c),big=mz>1,at=(s,x)=>{co
 const mapKey=()=>{const c=cityOf(S.st),k=[['METRO',metroC(c)],...linesOf(c).slice(0,2).map(L=>[/tram|cable/.test(L.k)?'TRAM':'BUS',L.c])].filter((e,i,a)=>a.findIndex(q=>q[0]===e[0])===i);let x=W-2;for(const[t,q]of k.reverse()){x-=tw(t);if(COL)P=UIP();rect(x-6,102,tw(t)+8,9,0);text(t,x,104);if(COL)P=flat(q,0,1);rect(x-5,105,3,3);x-=8}if(COL)P=UIP()};
 
 // ---------- a simple list to choose from ----------
-let LM=null,lsel=0;const openList=(title,items,foot='USE: GO  M: BACK')=>{LM={title,items,foot};lsel=0;mode='list';beep(500,.05)};
+let LM=null,lsel=0;const openList=(title,items,foot='USE: GO  '+(TOUCH?'':'M: BACK'))=>{LM={title,items,foot};lsel=0;mode='list';beep(500,.05)};
 const listStep=()=>{const n=LM.items.length;if(hit.map||hit.book){mode='play';return}if(hit.up||hit.down){lsel=(lsel+(hit.down?1:n-1))%n;beep(400,.04)}if(hit.act||hit.jump){const q=LM.items[lsel];mode='play';q.act()}};
 const listView=()=>{OX=OY=0;if(COL)P=UIP();cls();if(COL){P=flat(0xfff2cf,0x1b2140,1);rect(0,0,W,H,0)}rect(0,0,W,9);text(LM.title,3,2,0);const n=LM.items.length,V=11,o=clamp(lsel-5,0,Math.max(0,n-V));LM.items.slice(o,o+V).forEach((q,i)=>{const y=13+i*9,on=i+o===lsel;if(COL)P=on?flat(0xffd64a,0x1b2140,1):flat(0xfff2cf,0x1b2140,1);if(on)rect(2,y-2,W-4,9);text(q.t,6,y,on?0:1);if(q.r)text(q.r,W-5-tw(q.r),y,on?0:1)});if(COL)P=flat(0x9fb0e0,0x1b2140,1);rect(0,114,W,1);if(LM.items[lsel].d)text(LM.items[lsel].d,4,117);text(LM.foot,W-3-tw(LM.foot),123)};
 // ---------- trains between cities ----------
@@ -2039,7 +2159,7 @@ const railInit=()=>{TOWN.forEach((c,i)=>{const m=SP['stn_'+i];if(m)RST[i+3]={s:m
 const railOf=c=>RAILS.flatMap(e=>CI(e.a)===c?[{...e,to:CI(e.b)}]:CI(e.b)===c?[{...e,k:e.k.slice().reverse(),to:CI(e.a)}]:[]).filter(e=>RST[e.to]).sort((a,b)=>a.h-b.h);
 const hTxt=h=>h<1?Math.round(h*60)+' MIN':h>=48?Math.round(h/24)+' DAYS':(q=>(q>=1?Math.floor(q):'')+(q%1?' 1/2':'')+' H')(Math.round(h*2)/2);
 const openGlobe=()=>{mode='globe';if(!(gsel>=0)||gsel===cityOf(S.st)||CITY[gsel].sp)gsel=cityOf(S.st)?0:1;const a=cityAim();glon=a[0]-50;glat=a[1];wmx=null;beep(500,.05)};
-const railMenu=()=>{const c=cityOf(S.st),L=railOf(c);openList(RST[c].n+' - TRAINS',L.map(e=>({t:CITY[e.to].n,r:hTxt(e.h),d:e.t,act:()=>go(()=>{IC={...e,from:c,n:0,N:Math.min(620,300+e.k.length*80)};mode='ic';beep(392,.2);beep(523,.3,.2)})})),'USE: BUY A TICKET, $2  M: BACK')};
+const railMenu=()=>{const c=cityOf(S.st),L=railOf(c);openList(RST[c].n+' - TRAINS',L.map(e=>({t:CITY[e.to].n,r:hTxt(e.h),d:e.t,act:()=>go(()=>{IC={...e,from:c,n:0,N:Math.min(620,300+e.k.length*80)};mode='ic';beep(392,.2);beep(523,.3,.2)})})),'USE: BUY A TICKET, $2  '+(TOUCH?'':'M: BACK'))};
 let IC=null;const icStep=()=>{const q=IC;q.n++;if(q.n%(q.h<9?11:16)===0)beep(q.n%2?74:82,.05,0,'triangle',.05);if(q.n===q.N||q.n>50&&q.n<q.N&&(hit.act||hit.jump)){q.n=q.N+1;go(()=>{cn('t');const R=RST[q.to];S.money=Math.max(0,S.money-2);S.t+=q.h*600;S.t+=((CITY[q.to].z||0)-(CITY[q.from].z||0))*600;if(S.t<0)S.t+=14400;while(S.t>=14400){S.t-=14400;S.day++}S.st=R.s;S.x=R.x;S.y=G;S.in=-1;S.way=S.fare=null;S.cab=-1;intoStreet();mode='play';note(CITY[q.to].hi||CITY[q.to].n);tune();save()})}};
 const bgIx=c=>c>65?-1:c>2?c-3:[1,NT,NT+1][c];
 const FAKE={n:'',far:[]},scene=(k,D,hot)=>{const A=AIRS[NT+3]||(AIRS[NT+3]={n:'',v:0xd83a30,sign:0,np:1});A.bg=k==='palm'?['palm','field']:k==='mount'?['mount','field']:k==='cypress'?['field','cypress']:[k];airBack(D,NT+3,FAKE)};
@@ -2087,7 +2207,7 @@ const taxiView=()=>{const q=TXI,D=q.n*2.6;OX=OY=0;cls();if(COL){sunMoon(120,24)}
 let RK=null;const PORTN=['WENCHANG','VOSTOCHNY','CAPE CANAVERAL'],PADK=['wcpad','vpad','ccpad'];
 const landX=s=>s<MOON?(m=>m.x+(m.w>>1))(SP[PADK[s-PORT_]]):100;
 const flyRocket=(to)=>{const from=S.st;if(from<MOON)S.rk=from-PORT_;go(()=>{RK={from,to,k:S.rk|0,n:0};mode='rocket';S.cab=-1})};
-const padMenu=()=>{const w=WRLD(S.st),h=[PORT_+(S.rk|0),PORTN[S.rk|0]],I=[];if(w!==1)I.push({t:'THE MOON',r:w?'7 MONTHS':'3 DAYS',d:'384,400 KM. BRING A SANDWICH.',act:()=>flyRocket(MOON)});if(w!==2)I.push({t:'MARS',r:'7 MONTHS',d:'225 MILLION KM. BRING A BOOK.',act:()=>flyRocket(MARS)});if(w)I.push({t:'HOME, EARTH',r:w===1?'3 DAYS':'7 MONTHS',d:'LANDS AT '+h[1],act:()=>flyRocket(h[0])});openList(w?'THE LANDER - WHERE TO?':'LAUNCH CONTROL - WHERE TO?',I,'USE: LAUNCH  M: BACK')};
+const padMenu=()=>{const w=WRLD(S.st),h=[PORT_+(S.rk|0),PORTN[S.rk|0]],I=[];if(w!==1)I.push({t:'THE MOON',r:w?'7 MONTHS':'3 DAYS',d:'384,400 KM. BRING A SANDWICH.',act:()=>flyRocket(MOON)});if(w!==2)I.push({t:'MARS',r:'7 MONTHS',d:'225 MILLION KM. BRING A BOOK.',act:()=>flyRocket(MARS)});if(w)I.push({t:'HOME, EARTH',r:w===1?'3 DAYS':'7 MONTHS',d:'LANDS AT '+h[1],act:()=>flyRocket(h[0])});openList(w?'THE LANDER - WHERE TO?':'LAUNCH CONTROL - WHERE TO?',I,'USE: LAUNCH  '+(TOUCH?'':'M: BACK'))};
 const rocketStep=()=>{const q=RK,n=++q.n,N=760;if(n<150&&n%30===0)beep(n<120?660:990,.12,0,'square',.05);if(n>150&&n<330&&n%4===0)beep(40+hs(n)%30,.12,0,'sawtooth',.05);if(n>360&&n<560&&n%70===0)beep(880+hs(n)%400,.3,0,'sine',.03);if(n>610&&n<730&&n%5===0)beep(50+hs(n)%20,.1,0,'sawtooth',.04);
  if(n===N||n>40&&n<N&&(hit.act||hit.jump)){q.n=N+1;go(()=>{const m=WRLD(q.to),f=WRLD(q.from);S.t+=(m===2||f===2?5:9)*600;S.t%=14400;S.day+=m===2||f===2?12:3;S.st=q.to;S.x=landX(q.to);S.y=G;S.in=-1;S.way=S.fare=null;intoStreet();mode='play';const first=m&&!S.got['w'+m];if(first){S.got['w'+m]=1;pay(m*50)}note(m===1?'THE EAGLE... THE HAT HAS LANDED':m===2?'WELCOME TO MARS':'WELCOME HOME');tune();save();if(first)say('YOU',[m===1?"I'm on the Moon. In this hat. Mom won't believe it.":"Mars! It smells like an old match box. Even through the helmet."])})}};
 const rkDraw=(x,y,k,fl,st=0)=>{const C=(a,b=0x2a2a34)=>{if(COL)P=flat(a,b,0)},R=(a,b,w,h)=>rect(Math.round(x+a),Math.round(y+b),w,h),tip=(a,b,w,h)=>{for(let j=0;j<h;j++)R(a+w/2-(j+1)/h*w/2,b+j,Math.max(1,(j+1)/h*w),1)};const B=[[0xf4f2ea,0xf4f2ea,0x3a6ab0],[0xa8a090,0xf4f2ea,0xe08a3a],[0xe08a3a,0xf4f2ea,0xf4f2ea]][k];
@@ -2129,7 +2249,7 @@ const SPSAY=[["The wind is from the sea today. That's good. The rocket likes tha
  ["A day here is 24 hours and 39 minutes. We sleep the 39 minutes.","I miss rain. I miss traffic. I even miss my cousin.","Potatoes again. With dust again.","If you call home, say something long. The answer takes forty minutes.","Two moons and not one love song that works."]];
 
 // ---------- update ----------
-const step=()=>{T++;mapKeys();if(hit.col)setVer(VER+1);if(msgT)msgT--;
+const step=()=>{T++;mapKeys();uiKeys();if(hit.col)setVer(VER+1);if(msgT)msgT--;
  if(fade){fade.n++;if(fade.n===(fade.turn?1:12))fade.fn();if(fade.n>=(fade.turn?22:24))fade=null;return}
  const ok=hit.act||hit.jump;if(hit.dn)flipDay();if(hit.sea)setSea(S.sea+1);if(hit.loc)flipLoc();
  if(dlg){const full=dlg.ls[dlg.i].length;if(dlg.n<full){dlg.n+=dlg.zh?.25:.8;if(T%5===0)beep(300+dlg.who.length*20,.025,0,'square',.015)}
@@ -3915,7 +4035,7 @@ const mapView0=()=>{if(cityOf(S.st)>65)return spMap();OX=OY=0;cls();const cnt='~
  rect(0,0,W,8);const nm=['NEW YORK','BAKI'][c]||CITY[c].n;text(nm,2,2,0);text(cnt,W-1-tw(cnt),2,0);
  {const h=T%400<200?(mview?'DOWN: SIGHTS':'DOWN: TRANSPORT'):mz>3?'JUMP: WHOLE CITY':'JUMP: ZOOM IN';rect(1,102,tw(h)+4,9,0);text(h,3,104)}
  zDraw();if(mview)mapKey();rect(0,112,W,16,0);rect(0,112,W,1);const w=tw(it.n);if(COL)P=flat(0xffd64a,0x1b2140,1);rect(10,114,w+4,7);text(it.n,12,115,0);if(COL)P=UIP();text(it.t,12,122);text('<',2,118);text('>',155,118);if(k){const g=txi?'USE: DRIVE ME, $'+txFare(it):'USE: GUIDE ME';text(g,W-8-tw(g),115)}};
-const subView0=()=>{OX=OY=0;cls();rect(0,0,W,9);text((['SUBWAY','BAKI METRO','BEIJING SUBWAY'][cityOf(S.st)]||townOf(S.st)?.metro||'')+' - WHERE TO?',4,2,0);if(cityOf(S.st))rect(8,25,2,(stops().length-1)*(stops().length>4?13:18)+2);else rect(8,13,2,98);const Z=cityOf(S.st),dy=stops().length>4?13:18;stops().forEach((s,i)=>{const y=Z?24+i*dy:12+i*6,[n0,d0]=ST[s],n=Z?(METRO[s]||METRO3[s]||n0):n0,d=Z&&s<TB?n0:d0;disc(8,y+2,2);if(s!==S.st)disc(8,y+2,1,0);if(i===sel)rect(14,y-1,146,7);const c=i===sel?0:1;text(n,17,y,c);const dx=Math.max(78,17+tw(n)+6);text(d.slice(0,(159-dx)/4|0),dx,y,c)});text('UP/DOWN PICK  USE: RIDE  M: BACK',12,121)};
+const subView0=()=>{OX=OY=0;cls();rect(0,0,W,9);text((['SUBWAY','BAKI METRO','BEIJING SUBWAY'][cityOf(S.st)]||townOf(S.st)?.metro||'')+' - WHERE TO?',4,2,0);if(cityOf(S.st))rect(8,25,2,(stops().length-1)*(stops().length>4?13:18)+2);else rect(8,13,2,98);const Z=cityOf(S.st),dy=stops().length>4?13:18;stops().forEach((s,i)=>{const y=Z?24+i*dy:12+i*6,[n0,d0]=ST[s],n=Z?(METRO[s]||METRO3[s]||n0):n0,d=Z&&s<TB?n0:d0;disc(8,y+2,2);if(s!==S.st)disc(8,y+2,1,0);if(i===sel)rect(14,y-1,146,7);const c=i===sel?0:1;text(n,17,y,c);const dx=Math.max(78,17+tw(n)+6);text(d.slice(0,(159-dx)/4|0),dx,y,c)});text('UP/DOWN PICK  USE: RIDE  '+(TOUCH?'':'M: BACK'),12,121)};
 const flyView=()=>{OX=OY=0;cls();const n=flyN<0?420:flyN,t=Math.min(1,n/400);for(let i=0;i<40;i++){const q=hs(i,1);px(((q%160)-T*.1+160)%160,12+(q>>9)%60)}if(COL){sunMoon(132,24);P=flat(0xb8cce0,0xf8fbff)}else{disc(132,24,7);disc(135,22,6,0)}
  for(let k=0;k<3;k++)for(let i=0;i<5;i++){const q=hs(i,k,5),x=(((q%240)-T*(.4+k*.5))%240+240)%240-40,y=58+k*13+(q>>8)%8;for(const[a,b,c]of[[0,0,5+k],[8,-3,6+k],[16,0,5+k]])disc(x+a,y+b,c,1);for(const[a,b,c]of[[0,0,4+k],[8,-3,5+k],[16,0,4+k]])disc(x+a,y+b,c,0);rect(x-6,y+4,30,6+k,0);rect(x-4,y+4,26,1)}
  if(COL)P=flat(0xf8f8fc,0x2a5a9a);const y=40+Math.sin(T*.05)*3-Math.sin(Math.PI*t)*6;JET.map(l=>[...l].map(c=>c+c+c).join('')).flatMap(l=>[l,l,l]).forEach((l,j)=>{for(let i=0;i<l.length;i++)if(l[i]==='#')px(56+i,y+j)});for(let i=0;i<7;i++)rect(72+i*4,y+10,2,2,0);for(let i=0;i<18;i+=3)rect(48-i-(T%3),y+13+(i%2),2,1);
@@ -3962,19 +4082,19 @@ const worldView=()=>{OX=OY=0;cls();const o=cityOf(S.st),sel=CITY[gsel],z=GVZ[gv]
  for(const[i,x,y]of dots){const on=i===gsel,me=i===o,v=S.got['c'+i],pad=i>65;if(COL)P=flat(on?0xff5a3a:me?0x7aff9a:pad?0xc8a0ff:v?0xffd64a:0xffffff,0x14183a,1);const r=on||me?3:gv?1:2;disc(x,y,r,0);if(r>1)disc(x,y,r-1);else px(x,y);if(on)ring(x,y,4+(T>>4)%2)}
  for(const[i,x,y]of dots){const c=CITY[i],on=i===gsel;if((gv||z<5)&&!on&&i!==o)continue;let X,Y;if(gv){const w=tw(c.n)+4,up=on?CITY[gsel].la>=CITY[o].la:CITY[o].la>CITY[gsel].la;X=clamp(Math.round(x-w/2),1,W-w-1);Y=up?y-13:y+7}else{X=x+LB[i].dx;Y=y+LB[i].dy}const w=tw(c.n)+4;if(COL)P=on?flat(0x1b2140,0xffd64a,1):flat(0xffffff,i===o?0x1f6a44:0x1b2a58,1);rect(X,Y,w,7,!COL&&on?1:0);text(c.n,X+2,Y+1,!COL&&on?0:1)}
  if(COL)P=UIP();rect(0,0,W,9,0);text('WHERE TO?',2,2);const vis=CITY.filter((c,i)=>!c.sp&&S.got['c'+i]).length+' OF '+CITY.filter(c=>!c.sp).length;text(vis,W-2-tw(vis),2);rect(0,9,W,1);zDraw();wPanel(o)};
-const wPanel=o=>{const s=CITY[gsel],h=hrs(o,gsel),lt=((S.t/600+(s.z||0)-(CITY[o].z||0))%24+24)%24;if(COL)P=UIP();rect(0,111,W,17,0);rect(0,111,W,1);if(COL)P=flat(0xffd64a,0x1b2140,1);text(s.n,3,114);if(COL)P=UIP();const t0=(Math.floor(h)+(h%1?' 1/2':''))+' H  '+kmOf(o,gsel)+' KM  00:00',t=t0.slice(0,-5)+String(Math.floor(lt)).padStart(2,'0')+':'+String(Math.floor(lt%1*6)*10).padStart(2,'0')+(tw(s.n)+tw(t0)>120?'':' THERE');text(t,W-3-tw(t),114);const f='USE: FLY  JUMP: VIEW  M: BACK';text(f,3,121)};
+const wPanel=o=>{const s=CITY[gsel],h=hrs(o,gsel),lt=((S.t/600+(s.z||0)-(CITY[o].z||0))%24+24)%24;if(COL)P=UIP();rect(0,111,W,17,0);rect(0,111,W,1);if(COL)P=flat(0xffd64a,0x1b2140,1);text(s.n,3,114);if(COL)P=UIP();const t0=(Math.floor(h)+(h%1?' 1/2':''))+' H  '+kmOf(o,gsel)+' KM  00:00',t=t0.slice(0,-5)+String(Math.floor(lt)).padStart(2,'0')+':'+String(Math.floor(lt%1*6)*10).padStart(2,'0')+(tw(s.n)+tw(t0)>120?'':' THERE');text(t,W-3-tw(t),114);const f='USE: FLY  JUMP: VIEW  '+(TOUCH?'':'M: BACK');text(f,3,121)};
 const globeView0=()=>{if(gv<2)return worldView();OX=OY=0;cls();for(let i=0;i<30;i++){const q=hs(i,1);if((q+T)%90)px(q%160,(q>>9)%112)}rect(0,0,W,8);text('WHERE TO?',2,2,0);text('GATE 1',W-25,2,0);
  if(COL)P=flat(0x6ab0e0,0x1f5c9c,1);disc(GX,GY,GR,0);const b=glat*RAD,cb=Math.cos(b),sb=Math.sin(b);for(let j=-GR;j<=GR;j++)for(let i=-GR;i<=GR;i++){const u=i/GR,v=-j/GR,d=u*u+v*v;if(d>1)continue;const e=Math.sqrt(1-d),z=v*cb+e*sb,f=e*cb-v*sb,la=Math.asin(clamp(z,-1,1))/RAD,lo=glon+Math.atan2(u,f)/RAD;const l=landAt(lo,la);if(l){const s2=!landAt(lo+1.1,la)||!landAt(lo-1.1,la)||!landAt(lo,la+1.1)||!landAt(lo,la-1.1);if(COL)pc(GX+i,GY+j,p565(s2?0xd8cc88:wCol(lo,la)[1]));else if(s2||(i+j)%2===0)px(GX+i,GY+j)}else if(((((Math.round(lo)%30)+30)%30)===0||Math.abs(la%30)<.6)&&(i+j)%4===0)px(GX+i,GY+j)}ring(GX,GY,GR);if(COL)P=flat(0xffe070,0x14204a,1);
  const o=cityOf(S.st);for(let k=0;k<=60;k++){const p=onGlobe(arc(o,gsel,k/60));if(p[2]>0||(p[0]-GX)**2+(p[1]-GY)**2>GR*GR)rect(Math.round(p[0]),Math.round(p[1]),2,2,(k+(T>>2))%4<3?1:0)}
  {const p=onGlobe(arc(o,gsel,(T%150)/150));if(p[2]>0){disc(p[0],p[1],3,0);disc(p[0],p[1],2)}}
  [...CITY.keys()].filter(i=>!CITY[i].sp).sort((a,b)=>(a===gsel?2:a===o?1:0)-(b===gsel?2:b===o?1:0)).forEach(i=>{const c=CITY[i],p=onGlobe(vec(c.lo,c.la));if(p[2]<.05)return;const x=Math.round(p[0]),y=Math.round(p[1]);if(i===gsel||i===o)disc(x,y,4,0);if(i===gsel){ring(x,y,3+(T>>4)%2);disc(x,y,1)}else if(i===o)disc(x,y,2);else{disc(x,y,2,0);disc(x,y,1);return}const w=tw(c.n),lx=clamp(x-(w>>1),2,108-w),ly=y+(i===o?7:-12);rect(lx-2,ly-2,w+4,9,i===gsel?1:0);text(c.n,lx,ly,i===gsel?0:1)});
  let X=112;const h=hrs(o,gsel),f=kmOf(o,gsel);let y=14;const put=(t,c=1)=>{text(t,X,y,c);y+=8};put('FROM');const fit=n=>X=Math.min(112,157-tw(n));fit(CITY[o].n);put(CITY[o].n);X=112;y+=3;put('TO');fit(CITY[gsel].n);rect(X-2,y-2,tw(CITY[gsel].n)+4,9);put(CITY[gsel].n,0);X=112;y+=4;const H2=String(Math.floor(h));text(H2,X,y,1,2);text((h%1?':30':'')+' H',X+H2.length*8+1,y+5);y+=15;put(f+' KM');const lt=((S.t/600+CITY[gsel].z-CITY[o].z)%24+24)%24;put('NOW THERE');put(String(Math.floor(lt)).padStart(2,'0')+':'+String(Math.floor(lt%1*6)*10).padStart(2,'0'));
- rect(0,113,W,1);text('< > PICK  USE: FLY  JUMP: MAP  M: BACK',4,118)};
+ rect(0,113,W,1);text('< > PICK  USE: FLY  JUMP: MAP  '+(TOUCH?'':'M: BACK'),4,118)};
 const viewTop=()=>{OX=OY=0;cls();if(COL){skyFill();P=flat(0xfff4d0,p565(0),1)}for(let i=0;i<50;i++){const r=hs(i,1);px(r%160,(r>>9)%64)}if(COL)sunMoon(130,18);else{disc(130,18,8);disc(134,16,7,0)}
  for(let l=0;l<3;l++)for(let i=0;i<14;i++){const w=16,h=16+hs(i,l)%26,x=i*w-(l*7),y=60+l*17+18-h;if(COL)P=flat(NF>.5?0xffd05c:0x3a4a60,mx(WALLS.ny[hs(i,l,3)%7],SKYLOW(),.5-l*.2));rect(x,y,w,H);rect(x+1,y+1,w-2,H,0);for(let j=y+3;j<H;j+=4)for(let k=2;k<w-2;k+=3)if(hs(i*k,j,l)%3===0)px(x+k,j)}
  for(let k=0;k<3;k++){if(COL)P=flat([0xff5a5a,0x6ae0ff,0xffe05a][k],0,1);const a=(T+k*37)%110,r=hs(k,(T+k*37)/110|0),x=20+r%120,y=14+(r>>8)%26;if(a<30)px(x,90-(90-y)*a/30);else if(a<80)for(let i=0;i<16;i++){const g=i*Math.PI/8,d=(a-30)*(.3+(i%2)*.15);if(a<62||i%3===T%3)px(x+Math.cos(g)*d,y+Math.sin(g)*d+(a-30)**2*.004)}}
  if(COL)P=flat(0xc8b090,0x6a5a50);rect(0,106,W,22,0);rect(0,106,W,1);rect(0,110,W,1);for(let x=0;x<W;x+=8)rect(x,106,1,22);blit(guy(0),76,96,1);label('TOP OF THE CITY',80,8,1);if(T>90)label('PRESS USE TO GO DOWN',80,118,1)};
-const VERSION='2.2';
+const VERSION='2.3';
 const title=()=>{OX=OY=0;for(let i=0;i<40;i++){const r=hs(i,1);if((r+T)%90)px(r%160,(r>>9)%70)}if(COL){sunMoon(128,24);clouds()}else{disc(128,20,9);disc(132,17,8,0)}
  for(let i=0;i<9;i++){if(COL)P=mk(WALLS.ny[i%7],0x8a4a34,null);const h=30+hs(i,3)%42,x=i*19-4;box(x,108-h,19,h+2);for(let j=112-h;j<104;j+=6)for(let k=3;k<16;k+=5)if(hs(i,j,k)%5<2)rect(x+k,j,2,3)}
  if(COL)P=mk(0xc8b48a,0xe8c040,null);rect(76,22,1,14);box(70,36,13,70);for(let j=40;j<104;j+=5)rect(73,j,7,2);
@@ -4957,8 +5077,8 @@ const jTick=()=>{if(T%90===0)goalCheck();hearts=hearts.filter(h=>T-h.t<50);const
  if(S.job&&fol&&j.q[j.i]?.a==='g'&&S.cab>=0)fol.x=S.x};
 const jobSpots=(near,o)=>{const q=jS();if(!q)return;const j=S.job,inn=q.b!==undefined&&!q.roof;
  if(q.a==='t'&&q.s===S.st){if(inn?S.in===q.b&&S.f===q.f&&near(q.x,16):S.in<0&&S.y===G&&near(q.x,15))o.push({x:q.x,y:S.y-27,t:q.got?'GIVE IT':'TALK',d:-5,act(){if(!q.got)jSay(jJ().d,0,jNext);else jSay(0,1,jNext)}})}
- else if(q.a==='w'&&q.s===S.st&&S.in<0&&S.cab<0)q.xs.forEach((x,i)=>{if(!(j.done>>i&1)&&near(x,13,q.roof?G-B[q.s][q.b].h:G))o.push(q.night&&isDay()?{x,y:S.y-40,t:'COME BACK AT NIGHT',d:-5,act:()=>note('N: DAY OR NIGHT')}:{x,y:S.y-40,t:jVerb(q),d:-5,act(){work={i,n:0};vx=0}})});
- else if(q.a==='p'&&q.s===S.st&&S.in<0&&S.cab<0&&Math.abs(S.x-q.x)<Math.max(20,q.w/2))o.push(q.night&&isDay()?{x:S.x,y:S.y-40,t:'COME BACK AT NIGHT',d:-5,act:()=>note('N: DAY OR NIGHT')}:{x:S.x,y:S.y-40,t:'TAKE THE PHOTO',d:-5,act(){flashT=T;beep(1800,.03);beep(900,.05,.05);note(q.n);jNext()}})};
+ else if(q.a==='w'&&q.s===S.st&&S.in<0&&S.cab<0)q.xs.forEach((x,i)=>{if(!(j.done>>i&1)&&near(x,13,q.roof?G-B[q.s][q.b].h:G))o.push(q.night&&isDay()?{x,y:S.y-40,t:'COME BACK AT NIGHT',d:-5,act:()=>note(TOUCH?'MENU: MAKE IT NIGHT':'N: DAY OR NIGHT')}:{x,y:S.y-40,t:jVerb(q),d:-5,act(){work={i,n:0};vx=0}})});
+ else if(q.a==='p'&&q.s===S.st&&S.in<0&&S.cab<0&&Math.abs(S.x-q.x)<Math.max(20,q.w/2))o.push(q.night&&isDay()?{x:S.x,y:S.y-40,t:'COME BACK AT NIGHT',d:-5,act:()=>note(TOUCH?'MENU: MAKE IT NIGHT':'N: DAY OR NIGHT')}:{x:S.x,y:S.y-40,t:'TAKE THE PHOTO',d:-5,act(){flashT=T;beep(1800,.03);beep(900,.05,.05);note(q.n);jNext()}})};
 let flashT=-99;
 const workStep=()=>{const j=S.job,q=jS();if(!work||!q||q.a!=='w'){work=null;return}work.n++;anim+=.12;const m=jJ().p;if(m==='music'){if(work.n%11===0)beep([392,440,523,587,659,784][hs(work.n,work.i)%6],.18,0,'triangle',.08)}else if(m==='fire'){if(work.n%4===0)beep(200+hs(work.n,1)%300,.05,0,'sawtooth',.012)}else if(work.n%16===0)beep(m==='tool'?180:520,.05);if(work.n>=(m==='fire'?110:m==='music'?100:75)||hit.jump){if(hit.jump){work=null;return}j.done|=1<<work.i;const x=q.xs[work.i];hearts.push({x,y:G-24,t:T,ok:1});work=null;beep(988,.08);beep(1319,.14,.08);if(jC()>=jN(q)){if(q.sick)jSay(0,1,jNext);else jNext()}}};
 // people you ask or give something to
@@ -4992,15 +5112,15 @@ const goalCheck=()=>{const V=gVal();for(const q of GOALS)if(!S.got['g'+q.i]&&(V[
 // ---------- the notebook ----------
 const offers=()=>{const c=cityOf(S.st),no=(S.jr||[]).slice(0,c>65?1:24),L=JOBS.filter(J=>(J.c===c||J.c<0&&c<66)&&!no.includes(J.i)&&J.i!==S.job?.id),o=[],add=(f,k)=>{const q=L.filter(J=>f(J)&&!o.includes(J)&&o.filter(z=>z.k===J.k).length<2);if(q.length)o.push(q[hs(c,S.day,k,o.length)%q.length])};
  if(S.pro){add(J=>J.t===S.pro&&J.c===c,1);for(let i=0;i<3;i++)add(J=>J.t===S.pro,i+2)}add(J=>J.c===c,7);add(J=>J.c===c,8);for(let i=0;i<4&&o.length<6;i++)add(J=>J.c<0,i+10);return o};
-const proMenu=()=>openList('WHAT DO YOU WANT TO BE?',TRADE.map(t=>({t:t.n,r:S.pro===t.id?'NOW':S.jx[t.id]?LVN[lvl(t.id)][1]:'',d:t.d,act(){S.pro=t.id;setHU();note('NOW YOU ARE: '+t.n);tune();save();mode='play';say('YOU',['New clothes, new life. My own jobs pay half as much again.'+(t.k?' And I can call my '+CAR[t.k][0].toLowerCase()+' from the notebook.':'')])}})),'USE: CHOOSE  M: BACK');
+const proMenu=()=>openList('WHAT DO YOU WANT TO BE?',TRADE.map(t=>({t:t.n,r:S.pro===t.id?'NOW':S.jx[t.id]?LVN[lvl(t.id)][1]:'',d:t.d,act(){S.pro=t.id;setHU();note('NOW YOU ARE: '+t.n);tune();save();mode='play';say('YOU',['New clothes, new life. My own jobs pay half as much again.'+(t.k?' And I can call my '+CAR[t.k][0].toLowerCase()+' from the notebook.':'')])}})),'USE: CHOOSE  '+(TOUCH?'':'M: BACK'));
 const myCar=()=>{const t=TRADE[TRI[S.pro]];if(PED.includes(S.st)||cityOf(S.st)>65)return note('NO CARS ON THIS STREET');if(S.in>=0||S.y<G||S.ride||S.cab>=0)return note('GO OUT TO THE STREET FIRST');let i=S.cabs.findIndex(c=>c.pro);if(i<0){S.cabs.push({});i=S.cabs.length-1}S.cabs[i]={s:S.st,x:clamp(S.x+34*S.face,40,wid(S.st)-40),k:t.k,pro:1};note(CAR[t.k][0]+' IS HERE');beep(330,.1);beep(440,.14,.1)};
-const goalMenu=()=>{const V=gVal();openList('BIG GOALS '+GOALS.filter(q=>S.got['g'+q.i]).length+'/'+GOALS.length,GOALS.map(q=>({t:q.t,r:S.got['g'+q.i]?'DONE':Math.min(q.n,V[q.k]|0)+'/'+q.n,d:'REWARD: $'+q.r,act:goalMenu})).sort((a,b)=>(a.r==='DONE')-(b.r==='DONE')),'M: BACK')};
+const goalMenu=()=>{const V=gVal();openList('BIG GOALS '+GOALS.filter(q=>S.got['g'+q.i]).length+'/'+GOALS.length,GOALS.map(q=>({t:q.t,r:S.got['g'+q.i]?'DONE':Math.min(q.n,V[q.k]|0)+'/'+q.n,d:'REWARD: $'+q.r,act:goalMenu})).sort((a,b)=>(a.r==='DONE')-(b.r==='DONE')),''+(TOUCH?'':'M: BACK'))};
 const notebook=()=>{if(mode!=='play'||dlg||fade)return;if(!S.pro&&!S.askpro){S.askpro=1;return proMenu()}const t=TRADE[TRI[S.pro]],I=[],J=S.job&&jJ();
  if(J){I.push({t:'NOW: '+J.n,r:'$'+Math.max(3,S.job.pay-(S.job.bad|0)),d:jTxt().slice(0,38),act(){say('YOU',[J.d])}});I.push({t:'   DROP THIS JOB',d:'NO PAY, BUT NO WORRIES',act:jDrop})}
  for(const q of offers()){let p=BASE[q.k]+lvl(q.t)*2;if(q.t===S.pro)p=Math.round(p*1.5);I.push({t:(q.t===S.pro?'+ ':'- ')+q.n,r:'$'+p+(q.k==='dw'?'+':''),d:TRADE[TRI[q.t]].n+(q.c>=0?', ONLY IN '+CITY[q.c].n:''),act:()=>jTake(q)})}
  if(t&&t.k)I.push({t:'CALL MY '+CAR[t.k][0],d:'IT WILL WAIT NEXT TO YOU',act:myCar});
  I.push({t:'PROFESSION: '+(t?t.n:'NONE'),r:t?LVN[lvl(t.id)][1]:'',d:'CHOOSE WHAT YOU WANT TO BE',act:proMenu},{t:'BIG GOALS',r:GOALS.filter(q=>S.got['g'+q.i]).length+'/'+GOALS.length,d:'THINGS TO DO IN THE WHOLE WORLD',act:goalMenu});
- openList('NOTEBOOK: '+CITY[cityOf(S.st)].n,I,'USE: CHOOSE  M: BACK')};
+ openList('NOTEBOOK: '+CITY[cityOf(S.st)].n,I,'USE: CHOOSE  '+(TOUCH?'':'M: BACK'))};
 const talkTo=(id,cb)=>()=>{cn('p');const q=jS();if(q&&q.a==='q')jAsk(id);else if(cb)favor()};
 if(S.job&&!JOBS[S.job.id])S.job=null;
 const METROT=`NEW YORK|F|d8d4c8|T|f0ece0|I|3a6a4a|a09a90|c4c8cc|3a68b8|c4c8cc|MN
@@ -5069,50 +5189,1244 @@ CAPE TOWN|G|c0b8a8|B|b08868|I|3a5a7a|a09888|2a6ab8|2a6ab8|f0c020|O
 WASHINGTON DC|C|c8c4bc|P|b8b4ac|N|988878|a8806a|d8dce0|d82c3c|2a5aa8|L
 OTTAWA|G|d8dce0|P|d8b888|S|c8a878|b0b0b0|f0f0f0|d02c34|d02c34|Z
 HONOLULU|G|e8ecf0|P|d8dcd8|R|e8e8e8|b8b4a8|f0f4f8|2a8ac8|3aa86a|O`;
+const STATT=`0|161 ST-YANKEE ST|cT wTf4f0e4 b2a5a9a kI3a5a8a pball
+1|125 ST|cT wTf4f0e4 b3a8a5a kI2a6a4a pbridge
+2|86 ST|cVe8e6e0 wPd8d8d4 bb8b8b4 kN fc0beb4 lL pface,face
+3|72 ST|cT wTf4f0e4 b2a5a9a kI3a4a5a mstar5
+4|50 ST|cT wTf4f0e4 b8a4a9a kIa04038 prabbit,hat,rabbit,crown
+5|TIMES SQ-42 ST|cT wTf4f0e4 bd8322a kI2a4a8a lL procket,train
+6|34 ST-PENN STA|cT wTf4f0e4 b2a6a4a kS3a6a8a pcircles
+7|23 ST|cT wTf4f0e4 b2a8a8a kI2a6a4a mhat
+8|BLEECKER ST|cT wWf0ece0 b3a5ac8 kI3a5ac8 pflower
+9|CANAL ST|cT wTf4f0e4 bc83a30 kTf0ece0 plantern,dragon
+10|WALL ST|cT wTf0e8d4 b2a6a9a kI6a3a2a phouse,castle
+11|SOUTH FERRY|cFe8eaec wXf0f4f4 b2a5a9a kRc8ccd0 mtree xe
+13|BOWLING GREEN|cT wBb0402c bd86a3a kSb0402c fa09890 lG
+14|CONEY ISLAND|cX98b8a8 wXc8e0d8 b3a8a7a kY3a7a5a mfish,wave
+15|74 ST-ROOSEVELT|cT wTf4f0e4 b8a4a9a kI2a6a4a pleaf
+17|ATLANTIC AV|cT wTf4f0e4 b2a5a9a kI4a4a5a pboat
+18|HOWARD BCH-JFK|cXd8e0e8 wXd0e4f0 b2a8ab8 kRe8ecf0 pplane
+30|-|cVf2ede4 wMd8b8ac bc08878 kPd9bdb0 f7a4038 lL mstar8
+28|-|cV7f9a9e wMd9b49c b6a4636 kPd8c0ae fb09a86 lL pgear,wave
+32|-|cVf6f4ee wMe6ecf0 b9ab4cc kPe8eef4 fa03c3a lL pcastle,star8 mstar8,mask
+33|-|cN3a4468 wMe0c48c bd8a040 kOe0b050 fe8e4d8 lS pmask,book
+1084|-|cFeceef0 wM5a4a48 b8a8c94 kHc8b098 fc4c0ba lL xe
+50|-|cFe8ecf0 wPd8dcd8 bc83028 kRb02a24 f98948c lP plotus,pagoda
+48|-|cB6a7a9a wPb8d8f0 b3a9ad8 kR9ac8e8 lR mcircles
+1066|-|cG wPd8dce0 bf0c020 kIa0a8b0
+1067|-|cSd0d4d8 wPe0e4e4 bf08a28 kSd0d4d8 lL pface
+56|-|cFe4e4e0 wPd8d0c4 b9a3a34 kSa04038 lP pkey,house
+45|-|cS5a4a40 wB808890 bb03830 kSb03830 lP phouse,lotus
+1069|-|cSe4e8ec wPe4e0d8 b2a9ab8 kSe8e8e8 lL
+42|-|cFf0ece4 wMf0ece4 bb8322a kSf4f0e8 fb8a898 lG ptemple
+47|-|cFe8ecf0 wPe8e8e4 b2a5a9a kSe8ecf0 lL ptower
+1071|-|cVe8e4dc wMe0d8c8 b2a5a9a kPe8e0d0 lL
+49|-|cFe4e8f0 wPe0e4ec b2a4a9a kR3a5aa8 lR ppagoda,star8
+1073|-|cS98a0a8 wPe4e8ec b2a9a8a kRc8ccd4 fc8c4bc lL
+59|ASAKUSA|cS6a4a30 wTf0e8d8 bd87a28 kIc83028 lP plantern
+312|AKIHABARA|cFe0e0e0 wTf0f0ec ba8a8b0 kRe0e0dc pgear
+313|SHINJUKU-SANCHOME|cFe4e4e4 wPd8d4cc bd83a3a kSd8d4cc
+315|OMOTE-SANDO|cFd8d8d4 wPc8b8a0 bf08a28 kSd8d0c4 lP mleaf
+58|SHIBUYA|cAf8f8f8 wXe8ecf0 bf08a28 kNffffff fc8c8c8 xe
+60|KURAMAE|cFe0e0dc wTe8e0d0 bd86a8a kRd8d8d4 pmask
+318|KOMAZAWA-DAIGAKU|cFe4e4dc wTf0ece0 b3aa87a kRe8e4dc xd
+322|CAMDEN TOWN|cVf0ece0 wTf4f0e0 b2a3a6a kN xo
+63|TOTTENHAM CT RD|cVe8e4dc wZf0b030 bd83a3a kN pgear,bird,mask
+325|PICCADILLY CIRC|cVf0ece0 wTf4f0e0 b2a7a5a kN xo mheart
+62|WESTMINSTER|cB6a7078 wC8a9098 b4a5058 kRa0a8b0 f6a6c70 lS xde
+327|VICTORIA|cVe8e8e8 wT9ab0c0 b5a90b0 kN xo pcrown
+64|LONDON BRIDGE|cVd0d4d8 wRa8b0b8 b8a9098 kRb8c0c8 f8a8a8c lL xde
+330|BRIXTON|cVe8e8e4 wTe8ecec b3a9ad8 kN xo pball,house
+334|PIGALLE|cVf6f6f0 wWf8f8f4 b2a6a9a kN xo
+67|ABBESSES|cVf6f6f0 wWf8f8f4 b3a7a5a kN plotus,bird
+66|FRANKLIN ROOSEVLT|cV1c1c1e wPd8a838 bf0c860 kN f2a2a2c lL xe
+337|LOUVRE-RIVOLI|cF8a8078 wMc8b898 b8a7858 kN f6a6460 lS pvase,pharaoh,ruin
+68|CITE|cVe8ecea wR7a8a80 b4a6a5a kN lG xe
+339|ST GERMAIN|cVf6f6f0 wWf8f8f4 bf8f8f4 kN lS pbook xe
+342|ALESIA|cVf6f6f0 wWf8f8f4 b2a5a9a kN xo
+346|SOKOL|cAf8f4ea wMe0d8c8 b7a5a48 kDe0d4c0 f8a6a58 lB mstar5
+70|MAYAKOVSKAYA|cAf4f0e6 wMe4d8c4 bb03a34 kAc0c8d0 fb8b0a4 lB pplane,sun
+349|ARBATSKAYA|cAfcfaf4 wMf0e8d8 bb0302c kPf4f0e8 f8a8a88 lH mflower
+71|PL REVOLYUTSII|cAf4ead8 wMd8d0c0 b7a2a24 kPa03830 f4a4440 lS mknight,face
+72|KROPOTKINSKAYA|cAfcfcfa wMf0ece4 be8e0d0 kLf8f6f0 fa08a80 lN xe
+351|SMOLENSKAYA|cAf8f6f0 wMf0f0ec bc8a860 kPf4f4f0 f5a5450 lH pstar5
+354|OKTYABRSKAYA|cAf6f4ec wMd0ccc8 b8a8a94 kPc8c4c0 f6a4a48 lT mtorch
+358|LEVENT|cFe0e4e8 wPd8dcdc b3a8a5a kRb8c0c8 pcircles
+76|USKUDAR|cVd8dce0 wPc8d0d4 b2a7ab8 kSd0d4d8 lL pboat,tower
+361|OSMANBEY|cVe0e0dc wPe0d8c8 b3a8a5a kPd8d4cc
+74|TAKSIM|cFdce0e4 wPd8dcdc b3a8a5a kRb8c0c8 pstar8,flower
+363|SISHANE|cB8a8e94 wCa8acb0 bd83a3a kRc0c4c8 lL
+75|SIRKECI|cVd4d8dc wMd8ccb8 b2a7a8a kSd0c8b8 pvase,flower
+366|YENIKAPI|cB9a9ca0 wPe0e0dc bd83a3a kRc8ccd0 pboat,vase
+370|SEESTRASSE|cFe0e0d8 wTa8c0a0 b5a8a6a kI5a8a6a
+79|ALEXANDERPLATZ|cFd8dcd8 wT3a8a80 b2a6a64 kI2a6a60 f7a7a74
+373|ORANIENBURGER TOR|cFe0e0d8 wT8a9a90 b4a5a50 kI3a4a44
+78|UNTER DEN LINDEN|cS2a2a2e wXe8e8e4 b1c1c20 kRe8e8e8 f3a3a3c lL xe
+375|POTSDAMER PLATZ|cFe4e4e4 wPe8e8e4 b4a4a50 kSc8b080 lL
+80|MUSEUMSINSEL|cN14307a wMc8c4bc b8a8880 kOe8e4d8 fb8b4ac lN xe
+378|YORCKSTRASSE|cFe0e0d8 wTd89040 ba86828 kI6a4a2a
+382|FLAMINIO|cB7a7470 wP6a4430 bd83a2a kS7a7470
+385|SPAGNA|cVb0aaa0 wP6a4430 bd83a2a kN psun
+83|BARBERINI|cB7a7470 wP6a4430 bd83a2a kSa89888
+84|LEPANTO|cB7a7470 wP6a4430 bd83a2a kS7a7470 pface
+387|CAVOUR|cB8a8680 wPd8d4c8 b2a5a9a kRc0b8a8
+82|COLOSSEO|cBa8a49c wPd8d8d4 b3a9a5a kSb0aca4 lL pvase,ruin xd
+390|SAN GIOVANNI|cSd8dcdc wPe0e4e0 b3a9a5a kRd0d4d4 pvase,ruin,fish xd
+394|DWORZEC GDANSKI|cSc8ccd0 wPd8dce0 b3a6ac8 kSa8b0b8
+87|RATUSZ ARSENAL|cFe0e0dc wPd8d0c4 b8a3a34 kSc8b8a0 lL
+88|CN KOPERNIK|cBb0b4b8 wX9a5ab8 b7a3a98 kN f9a9aa0 lL xe
+397|NOWY SWIAT|cBb0b4b8 wXe04848 bb82a34 kN f9a9aa0 lL xe
+86|CENTRUM|cFe8e8e4 wPf0ece4 bd8a83a kRd0d4d8 lL xo
+399|RONDO ONZ|cBb0b4b8 wXf0a828 bd88818 kN f9a9aa0 lL xe
+402|WILANOWSKA|cFd8d8d4 wPc8a070 b8a5a34 kSc8b8a0
+406|GYEONGBOKGUNG|cVc8c0b4 wKd0c8bc b8a7a6a kN lP ppagoda,horse xd
+91|ANGUK|cFe4e4e0 wMe0d8cc bf08030 kSd8d0c4 pvase xd
+409|JONGGAK|cFe4e8ec wTe0e4e8 b2a3a8a kRd8dce0 lL xd
+411|CHUNGMURO|cK6a5a50 wK7a6a60 b3aa0d8 kN lS pfilm xd
+92|YEOUINARU|cVe0e0dc wPd8d4cc b7a4a9a kSd8d4cc pumbrella xd
+90|GANGNAM|cFe8ecf0 wPd8dce0 b3aa050 kSd0d4d8 lL xd xo
+414|YEOKSAM|cFe8ecf0 wTd8dcd8 b3aa050 kSd0d4d8 xd
+418|ARPAD HID|cFc8c8c8 wPe0e0dc b2a5a9a kRc8c0b8
+94|OPERA|cFf4f0e4 wTf8f4ec b7a2a2a kI3a7a4a f8a7a68 lG pmusic xo
+421|NYUGATI PU|cSb8bcc0 wPe8e4d8 b2a5a9a kRc8ccd0
+96|SZENT GELLERT TER|cB9a9894 wZe8b040 bd8542a kV8a8884 fa8a49c lS xe
+95|SZELL KALMAN TER|cVe0e0e0 wPe8e4dc bd83a3a kPe0dcd4 lL
+423|ASTORIA|cVe4e4e0 wPe8dcc8 bd83a3a kPd8c8b0
+426|CORVIN NEGYED|cSc0c4c8 wPe8e8e4 b2a5a9a kRc8ccd0 pfilm
+430|SAO CRISTOVAO|cG wCc0b8ac bf08030 kSb8b0a4
+433|URUGUAIANA|cBb0aca4 wPe8d8b8 bf08030 kSc8c0b0
+98|CARIOCA|cB9a948c wCa8a298 bf08030 kSa8a298 pbridge
+435|CATETE|cBb0aca4 wPd8c8a8 bf08030 kSc0b8a8 pcrown
+100|LARGO MACHADO|cBb0aca4 wPc88858 bf08030 kSb8b0a4
+99|CARD ARCOVERDE|cK9a8a78 wKa89680 bf0b030 kN f8a8880 lS pwave
+438|GENERAL OSORIO|cVd8d4c8 wKa09080 b2a9a5a kN lL psun,bird
+442|SICHUAN N ROAD|cFe0e4e8 wPe0dcd4 b2a9a8a kSd8d8d8 pbook xd
+445|PEOPLES SQUARE|cSd8dce0 wPe4e8ec bd82c3c kSe8ecf0 lL xd
+102|E NANJING ROAD|cFe4e8ec wPe8e4dc b3aa050 kSd8c8a8 ptower xd
+104|CRUISE TERMINAL|cWd8e8f4 wPc8e0f0 b2a7ab8 kRe8f0f4 lR pboat,anchor xd
+103|YUYUAN GARDEN|cS5a3a2a wPd8c8a8 bb83028 kS7a3a2a lP ppagoda,dragon xd
+447|S SHAANXI ROAD|cFe4e8ec wPe4e0d8 bd82c3c kSd8d4cc xd
+450|LONGHUA|cS8a6a40 wPe0c890 bb8602a kRc8a050 lP plotus,pagoda xd
+454|PRINCE EDWARD|cFe0e4e8 wZ9a70b8 b7a5098 kT9a70b8 xd
+106|TSIM SHA TSUI|cFe0e4e8 wZf0c838 bd8a828 kTf0c838 xd
+457|JORDAN|cFe0e4e8 wZ4aa868 b3a8a50 kT4aa868 xd
+108|EAST TST|cSd8dce0 wZe8c890 bd8a860 kRd8dce0 xd
+459|HONG KONG|cSe4e8ec wPd8dce0 bf0a040 kSd8dce4 lL xde pface
+107|CENTRAL|cFe0e4e8 wZc83028 b9a2020 kTc83028 xd
+462|HKU|cVe4e8ec wZ8ab8d8 b6a98b8 kN xd ptree
+466|SHILIN|cG wCd0d0c8 bd83a3a kSc8ccd0 pwheat
+469|NANJING FUXING|cFe0e4e8 wPe0e0dc b3a9a5a kRd8dce0 pcircles xd
+112|TAMSUI|cG wBb05838 bd83a3a kSb05838 psun
+110|TAIPEI 101|cSe0e4e8 wPd8dce0 bd83a3a kRe0e4e8 lL ptower,circles xd
+111|XIMEN|cFe0e4e8 wPe0dcd4 b3a9a5a kRd8dce0 pmask xd
+471|DAAN PARK|cXa8d0a8 wPa8c898 bd83a3a kRe0e8e0 mtree,bird xd
+474|GONGGUAN|cFe0e4e8 wPd8d4cc b3a9a5a kRd8dce0 pface,hands xd
+478|KITAYAMA|cFe4e4dc wPb8a8c8 b9a7ab0 kSd8d0dc
+116|ARASHIYAMA|cG wP8a5a38 bc86a8a kCf0c0d0 lP mblossom,flower,wave
+481|MARUTAMACHI|cFe4e4dc wPd8b878 bd8a040 kSd8d0c0 pvase
+483|SANJO KEIHAN|cFe0e0dc wPe0b8b0 bd85a48 kRe0dcd4
+114|SHIJO|cFe4e4dc wPa8c4d8 b5a9ac0 kSd8e0e4 pboat xd
+115|GION-SHIJO|cVe0e0dc wBb06048 bd8b050 kSc8b8a8 pmask,lantern
+486|KUJO|cFe4e4dc wPd88860 bc86a3a kSd8d0c4 ppagoda
+490|SHIN-OSAKA|cG wPd8dce0 bd82c38 kSc8ccd0
+493|UMEDA|cVf0ecdc wTd8d8d8 bd82c38 kN lL xd
+118|SHINSAIBASHI|cVf4f0e0 wTe8dcc8 bd82c38 kN lF xd mhat
+495|HONMACHI|cFe4e4e0 wPd8c8b0 bd82c38 kRd8d8d4 lL
+119|NAMBA|cVe8e4dc wTe0d8c8 bd82c38 kRd8d8d8 lL pmask,fish xd
+120|OSAKAKO|cG wPc8dce4 b2a9a5a kSc8ccd0 pfish,boat
+498|TENNOJI|cVf0e8d8 wTe8dcc8 bd82c38 kN lF plion
+502|SAMHUNG|cAf0e8d8 wMe8e0d0 bc8a050 kPe8e0d0 lH pbook,atom
+123|KAESON|cAf4ecd8 wMe0d8c8 bc89a40 kDe8dcc0 lH psun,flower
+505|TONGIL|cAf0e8d8 wMe8d8c0 bc8a050 kPe0c8a8 lG pmount,sun
+122|SUNGNI|cAf4e8d0 wZe0a860 bc83a30 kPe8d8b8 lH pstar5,flower
+124|PUHUNG|cVf4ecd8 wZf0c060 bc83a30 kSf0e8d8 f9a6a58 lF psun,gear,wheat
+507|YONGGWANG|cAf0e8dc wZ6ab0c8 bd8a040 kDf0ece0 fa8685a lF pmount,torch
+510|HWANGGUMBOL|cAf4ecd0 wMe8dcc0 bd8a040 kSe8d8b8 lG pwheat
+514|WAT MANGKON|cSb02a28 wPc83830 bf0c040 kRb82a28 lP pdragon,lotus xd
+517|PHETCHABURI|cFe0e4e8 wPd8dce4 b3a5ac0 kRd8dce0 lL xd
+127|SANAM CHAI|cAc89a48 wMb83830 be8b850 kDe8b850 f8a5a48 lH plotus,temple xd
+126|ASOK|cG wPb8c0c8 b3aa060 kSb0b8c0
+519|SALA DAENG|cG wPb8c0c8 b2a6a4a kSb0b8c0
+128|SAPHAN TAKSIN|cG wPb8c0c8 b2a6a4a kSb0b8c0 pboat
+522|KHLONG TOEI|cFe0e4e8 wPd8dce4 b3a5ac0 kRd8dce0 lL xd
+132|TANJUNG PRIOK|cXc0b098 wXe0d4b8 b8a5a3a kI8a5a3a pboat
+526|MANGGA BESAR|cG wPe0c8c0 bc83a3a kRd8c8c0
+131|JAKARTA KOTA|cXa89880 wXe8d8b0 b9a6a3a kI5a4a3a pclock
+529|GAMBIR|cG wPb8d8a8 b4a9a5a kR5aa860 ptower
+130|BUNDARAN HI|cSe0e4e8 wPe4e8ec b2a5ab8 kRd8dce0 lL phands xd
+531|ISTORA|cSe0e4e8 wPe4e8ec bd83a3a kRd8dce0 lL pball,torch xd
+534|BLOK M|cG wPd8dce0 b2a5ab8 kRd0d4d8 xd
+538|UNIVERSAL CITY|cVd8c8b0 wPe8d8c0 bc86a3a kTe0a850 ptree,house,horse
+134|HOLLYWOOD-VINE|cZ3a3a4a wP2a7a8a bf0c040 kYc8984a fe0b840 lL pfilm xe
+135|PERSHING SQUARE|cVd0ccc4 wPd8c8b8 bd84a9a kN lC pstar5 xe
+541|WILSHIRE-VERMONT|cBb0a89c wCb8b0a4 bd83a3a kSb0a89c lL pgear
+136|SANTA MONICA|cG wPd8e0e4 b3aa0c0 kRd8dce0 psun,wave
+543|CULVER CITY|cG wCd0c8bc b3a9ac8 kRd0d4d8 pfilm
+546|AVIATION-CENTURY|cG wPd8dce0 b3a9a5a kYe0e4e8 pplane
+140|EMBARCADERO|cBb8b0a4 wPd0c8bc b3a7ab8 kWa89c8c lL pboat xo
+550|CHINATOWN|cVe0e0dc wPd8dce0 bd83a3a kN lL plantern,dragon xe
+139|POWELL ST|cCd8d8d4 wTf0ece4 b3a5a9a kWe0dcd4 lC xo
+138|MONTGOMERY ST|cBb8b0a4 wPc8b8a0 b8a6a4a kWb0a490 lL xo
+553|CHURCH ST|cVc8c0b0 wBc86a3a bd89040 kN lL
+555|CASTRO|cVc8c0b4 wBb85a38 b8a3a2a kN lL prainbow
+558|16 ST MISSION|cBb0a89c wTe0b058 bd86a3a kWa89c8c pheart,sun
+562|VICTORIA CROSS|cVd8d0c4 wPd0c4b0 b2a9aa0 kN lL xd pbird
+565|NORTH SYDNEY|cBb0aca4 wPd8a040 b8a6a2a kSb8b0a4 lL
+144|MILSONS POINT|cG wT8a9a8a b4a6a5a kI5a6a60 pbridge
+143|BARANGAROO|cBc0b4a0 wKd0a870 b8a6a4a kSc8b898 lL xde
+142|MARTIN PLACE|cBb0aca4 wCd84a30 bd84a30 kSb0aca4 lS xd pcircles
+567|MUSEUM|cVf4f0e4 wTf0e4c8 b8a3a30 kN lG phat,horse xo
+570|CENTRAL|cVd8d0c4 wPe0d8cc b2a9aa0 kSd0c4b0 lL xd
+148|DMCC|cVe8ecf0 wXd0e4f4 bc8a860 kOe8d8b0 lL pboat xd
+574|BURJUMAN|cWa8d8f0 wP4aa0d8 b2a7ac0 kO8ac8e8 lC mfish,wave xd
+146|BURJ KHALIFA|cVd8c090 wXc8dce8 bd8b060 kN lL ptower xd
+147|UNION|cVd8a868 wMb87a48 bd8a860 kOe0b878 fc8b098 lC psun xd
+577|BUSINESS BAY|cVd8c090 wXc8dce8 bd8b060 kN lL xd
+579|OUD METHA|cVe0e8ec wP8ac0e0 b3a8ab8 kOd8e8f0 lL pbird xd
+582|EXPO 2020|cVe8e4dc wXd8e4ec bd8a860 kOf0ece4 lL patom,plane xd
+586|CIVIL LINES|cFe0dcd4 wPd8c8a8 be8c020 kSd0c4b0 xd
+151|CHANDNI CHOWK|cVe0dcd4 wPd8b890 be8c020 kRd8c8a8 pmosque,elephant xd
+589|DELHI GATE|cFe0dcd4 wPc88860 b8a4ab0 kSd8b898 pcastle xd
+152|YAMUNA BANK|cG wPd8d8d4 b3a6ac0 kSd0d0cc
+150|CENTRAL SECT|cFe0dcd4 wPe0c8a0 be8c020 kRd0c4b0 lL ptemple,lotus xd
+591|JOR BAGH|cFe0dcd4 wPd0d8c0 be8c020 kSd0c4b0 pflower,elephant xd
+594|HAUZ KHAS|cFe0dcd4 wPd8c8a8 be8c020 kSd0c4b0 lL ptree,hands xd
+598|BKC|cSe4e8ec wPd8e8e8 b2aa0a8 kRe8ecf0 lL pbird xd
+601|ACHARYA ATRE CHOWK|cSe4e8ec wPe0e4e4 b2aa0a8 kRe8ecf0 lL pgear xd
+156|SIDDHIVINAYAK|cSe4e8ec wPf0d8b0 b2aa0a8 kRe8ecf0 lL pelephant,lotus xd
+603|KALBADEVI|cSe4e8ec wPe0e4e4 b2aa0a8 kRe8ecf0 lL phouse,flower xd
+154|CSMT|cSe4e8ec wPe0d8c8 b2aa0a8 kRe8ecf0 lL pcastle,train xd
+155|CHURCHGATE|cSe4e8ec wPd8e0f0 b2aa0a8 kRe8ecf0 lL pwave,umbrella xd
+606|CUFFE PARADE|cSe4e8ec wPd8ecf4 b2aa0a8 kRe8ecf0 lL pboat,fish xd
+610|PAK SECRETARIAT|cG wPc8ccd0 bd83a3a kRc8d0d4 xd
+159|STOCK EXCHANGE|cG wPc8ccd0 bd83a3a kRc8d0d4 xd
+613|7TH AVENUE|cG wPc8ccd0 bd83a3a kRc8d0d4 xd
+158|PARADE GROUND|cG wPc8ccd0 bd83a3a kRc8d0d4 xd pstar5
+615|PIMS|cG wPc8ccd0 bd83a3a kRc8d0d4 xd
+160|FAIZABAD|cG wPc8ccd0 bd83a3a kRc8d0d4 xd
+618|COMMITTEE CHOWK|cFd0d0cc wTe0d8c8 bd83a3a kSc8c4bc xd
+164|TAJRISH|cVe0dcd4 wZd8b070 b3a8aa8 kSd8c8a8 pflower,bird
+622|GHEYTARIYEH|cVe0dcd4 wPd8c8a8 bd83a3a kPd8c8b0 ptree
+625|BEHESHTI|cVe0dcd4 wTd0c0a0 bd83a3a kSd8c8a8 pbook
+162|VALIASR SQ|cVe0dcd4 wZ3a8aa8 b2a5a9a kSd8c8a8 pbird,face
+627|ENGHELAB|cFe0dcd4 wPe0d0b0 b3a5a9a kSd8c8a8 pbook,flower
+163|PANZDAH KHORDAD|cFe0dcd4 wBc89058 b3a8aa8 kSc8a070 pcarpet,mosque
+630|SHOUSH|cFe0dcd4 wPd8d0c0 bd83a3a kSd0c4b0 pruin,lion
+634|PETROGRADSKAYA|cVf4f0e4 wMd8c8b0 b8a6a5a kWc8b498 f8a5a50 lL mface xg
+637|GORKOVSKAYA|cVf4f4f0 wMe8ecf0 b8a9aa8 kPe8ecf0 f6a4a48 lL pbird
+168|SPORTIVNAYA|cVf0ece0 wMd8c8a8 bc89a50 kDe0d0b0 lL ptorch,horse,temple
+167|ADMIRALTEYSKAYA|cVe8f0f4 wMe4ecf0 b3a5a9a kPd8e4ec f5a6a78 lG panchor,boat
+166|NEVSKY PROSPEKT|cVf4f0e8 wMd8c8b0 b9a5a48 kPc0c4c8 f6a4a48 lL
+639|SENNAYA|cVf4f0e8 wMd8d0c4 b8a7a6a kPa8a49c f6a5a50 lL pwheat
+642|TEKHNOLOGICHESKY|cVf8f6f0 wMf0ece4 bb8a070 kDf4f0e8 f6a4a48 lH mface,atom
+646|TSERETELI|cVe4dcd0 wMc8b498 b8a6a4a kSd8ccb8 lL pface
+649|DELISI|cFe0dcd4 wMd0b898 b8a5a3a kSc8a888 lL
+170|RUSTAVELI|cVf0e8dc wMa84a3c b7a2a24 kPb0503f f8a7a6a lL mdeer,knight
+172|MARJANISHVILI|cVf0ece4 wMd8c8b0 b9a6a4a kPd8b898 lG mmask
+171|LIBERTY SQUARE|cVf4f0ea wMe4e0d8 bb0503f kDf4f4f0 fa84a3c lL
+651|AVLABARI|cVf0ece4 wMc0a890 b8a4a3a kPc8a888 lL pmount
+654|ISANI|cFeceef0 wMe8ecf0 b3a6ac0 kSf4f4f4 lL
+658|ADHAMIYA|cVe8dcc0 wBd8b880 b2a8a5a kSc8a468 pmosque
+175|MUTANABBI|cVe8dcc0 wBd8b880 b8a4a2a kSc8a468 pbook
+661|KHULAFA|cVe8dcc0 wBd0a870 b2a7a9a kSc8a468 pmosque,moon
+174|SAADOUN|cVe8dcc0 wBd8b880 b2a8a5a kSc8a468 plion
+176|TIGRIS|cVe8dcc0 wB3a7aa8 bd8b050 kSc8a468 plion,bull
+663|ABU NUWAS|cVe8dcc0 wBd8b880 b3a7aa8 kSc8a468 pfish
+666|JADRIYA|cVe8dcc0 wBd8b880 b2a8a5a kSc8a468 pbook,atom
+670|ROD EL-FARAG|cFe4dcc4 wTe8d8b0 bd83a3a kRe0d0a8
+179|BAB EL SHAARIA|cVe0dcd0 wZd8c090 b2a8a5a kSd8c8a8 lL pmosque,star8
+673|NASSER|cFe4dcc4 wTe0c890 bd8a040 kRe0d0a8
+178|SADAT|cFe4d8b8 wZe0c078 b2a5a9a kLd8b060 ppharaoh,pyramid,eye
+675|SAAD ZAGHLOUL|cFe4dcc4 wTd8e0d0 bd83a3a kRe0d0a8 pface
+180|GIZA|cFe4d8b8 wTe8d090 bd8902a kLe0c078 ppyramid,camel
+678|MAADI|cG wBc89868 bd83a3a kIc8a878 ptree
+682|ATTIKI|cFf0f0ec wMe8e4dc b2a6ab8 kSe8e4dc
+685|PANEPISTIMIO|cFf0f0ec wMf0ece4 bd83a3a kSe8e4dc pvase,wheat
+182|SYNTAGMA|cFf0f0ec wMf0ece4 bd8a860 kSe8e4dc fa8a094 lL pruin,vase,horse
+183|ACROPOLI|cFf0f0ec wMf0e8d8 bd83a3a kSe8e4dc phorse,temple,ruin
+687|MONASTIRAKI|cVd8c8b0 wBb87a50 b8a5a3a kNb08058 lG
+184|PIRAEUS|cXc8b898 wXe8dcc0 b8a6a3a kI6a5a48 pboat
+690|FALIRO|cG wMd8d4c8 b3a9a5a kSd0ccc0 pball
+694|HEILIGENSTADT|cG wPe8ecf0 b3a9a4a kI3a7a4a
+188|DONAUINSEL|cG wPe8ecf0 bd83a3a kRd0d4d8
+187|STEPHANSPLATZ|cVe8e8e8 wPe8ecf0 bd82c34 kN lL xo
+186|KARLSPLATZ|cFe8e8e8 wPe8ecf0 bd82c34 kRe8ecf0 lL
+697|HERRENGASSE|cVe8e8e8 wPe8ecf0 bf08030 kN lL
+699|KETTENBRUECKEN|cX8a9a88 wTf4f0e8 b3a7a4a kI3a7a4a lG mflower
+702|SUEDTIROLER PL|cVe8e8e8 wPe8ecf0 bd82c34 kN lL panchor
+706|FONTANA|cVe8e4dc wTf4f0e4 b3a9a5a kN xo
+709|DIAGONAL|cVe8e4dc wTe8e0d0 b3a9a5a kN lL xd
+190|PASSEIG DE GRACIA|cVe8e8e8 wTf4f4f0 b3a9a5a kN xo mlizard
+711|UNIVERSITAT|cFe0dcd4 wTe8e4dc bd83a3a kRd8d8d8
+191|LICEU|cVe8e4dc wTf0ece0 b3a9a5a kN xo pmusic
+192|BARCELONETA|cVe0dcd4 wTe8e4dc bf0c030 kN pfish,umbrella
+714|DRASSANES|cVf8f8f8 wPf8f8f8 bd8d840 kN f3a3a3c lL xe
+196|AIN DIAB|cG wTf4f0e4 bd83a4a kRe8e4dc mwave
+718|ANFA|cG wTf4f0e4 bd83a4a kRe8e4dc
+195|CASA PORT|cG wXe0e8ec bd83a4a kYf0f0ec panchor
+194|MARCHE CENTRAL|cG wTf4f0e4 bd83a4a kRe8e4dc mpalm
+721|NATIONS UNIES|cG wTf4f0e4 bd83a4a kRe8e4dc mstar5
+723|HASSAN II|cG wTf4f0e4 bd83a4a kRe8e4dc mstar8
+726|DERB SULTAN|cG wTf4f0e4 bd83a4a kRe8e4dc
+730|POLITECHNIKA|cBa8a8a8 wPd8dce0 b3a6ac0 kRc8ccd0 lL
+198|DWORZEC GLOWNY|cBa8a8a8 wPd8b8a0 b3a6ac0 kRc8ccd0 lL ptrain
+199|TEATR BAGATELA|cG wBa86a48 b3a5ab0 kI3a4a5a pmask
+733|STARY KLEPARZ|cG wBa86a48 b3a5ab0 kI3a4a5a pwheat
+735|PLAC WS SWIETYCH|cG wBa86a48 b3a5ab0 kI3a4a5a
+200|WAWEL|cG wBa86a48 b3a5ab0 kI3a4a5a pdragon,castle
+738|MIODOWA|cG wBa86a48 b3a5ab0 kI3a4a5a
+742|BAREKAMUTYUN|cVf0e4d4 wMe0c0a0 b8a4a3a kPe0b898 lL phands
+204|YERITASARDAKAN|cVf0ece4 wMe8e0d4 ba86a4a kPe0d0c0 lL meye
+745|MARSHAL BAGRAMYAN|cVf0e4d4 wMd8a888 b8a4a3a kPd8a080 lG mknight
+202|REPUBLIC SQUARE|cVf4ece0 wMf0e4d8 bb05a48 kDf0e4d8 fa86a58 lR mflower
+203|ZORAVAR ANDRANIK|cVf0e4d4 wMc88868 b8a4a3a kPd89878 lL phorse
+747|SASUNTSI DAVIT|cVf0e4d4 wMd8b090 b8a4a3a kPd89878 lL pknight,horse
+750|GORTSARANAYIN|cFe8e0d4 wMd0b8a0 b8a4a3a kSd8b8a0 lL pgear
+754|MUNCHNER FREIHEIT|cXa8c8d8 wT3a78c0 bf0d030 kCf0d030 lL xe
+208|UNIVERSITAET|cFd8dce0 wTe8b888 bc86a3a kTc87a48 pbook
+206|KARLSPLATZ|cSd0d4d8 wPd8dce0 b3a6ac0 kR3a6ac0 lL
+207|MARIENPLATZ|cFf07818 wPf07818 bd86010 kRf07818 f7a7a7c lL xe
+757|LEHEL|cFd8dce0 wPa8b0b8 bd83a3a kRd8dce0 lL
+759|SENDLINGER TOR|cSf0c828 wPe8c8d0 bf0c828 kR3a6ac0 lL
+762|THERESIENWIESE|cVd0d0cc wBa85038 b7a3424 kSa85038 lL pheart
+766|NATIONAL|cFe4e0d8 wTe87a28 bf0a050 kRe8e4dc
+211|COLBERT|cVe4e0d8 wTd8b080 b2a9ad8 kN
+210|NOAILLES|cVe4e0d8 wTf0e8d8 b2a9ad8 kN lL ptrain
+769|ST CHARLES|cFe4e0d8 wT5aa8d0 b2a9ad8 kRe8e4dc pface
+212|VIEUX PORT|cVe4e0d8 wT3a7ac0 b2a9ad8 kN panchor,boat,fish
+771|N D DU MONT|cVe4e0d8 wTe8c880 bd83a3a kN pmusic
+774|CASTELLANE|cFe4e0d8 wTa8c8a8 b2a9ad8 kRe8e4dc pball
+778|KECIOREN|cSe4e8ec wPe0e4e4 bf0c030 kRe0e4e8 lL
+215|ULUS|cFe4e4e0 wMd8ccb8 b3a8a5a kSd0c4b0 pdeer,sun
+781|SIHHIYE|cFe4e4e0 wMd8d0c0 b3a8a5a kSd0c4b0 pdeer
+216|ANADOLU|cFe4e4e0 wPd8d0c0 b3a8a5a kSc8c0b0 ptemple
+214|KIZILAY|cFe4e4e0 wPd8d0c0 bd83a3a kSc8b898 lL psun xo
+783|NECATIBEY|cFe4e4e0 wPd0d8d8 bd83a3a kSc8c0b0
+786|MILLI KUTUPHANE|cFe4e4e0 wPd8c8a8 bd83a3a kSc8b898 pbook
+790|CAMPO GRANDE|cG wZ3a68b0 b2a9a5a kSe8e4dc pface,hat
+793|RATO|cVe8e4dc wZe8b040 bf0c030 kSe8e4dc pface
+795|BAIXA-CHIADO|cVf8f8f6 wWf8f8f6 bd8b860 kNf8f8f6 lL xe
+219|SANTA APOLONIA|cVf0f0ea wPf0ece0 b3a6ab0 kRe8e4dc lL pboat
+218|ROSSIO|cBb8b4ac wPf0ece4 b2a9a5a kSc8c0b0 pcrown,bird xe
+798|CAIS DO SODRE|cVe8e4dc wZ5aa0c0 b2a9a5a kSd8d4c8 lL prabbit,clock xe
+220|BELEM|cG wT3a68b0 bf4f0e4 kIe8e4dc pcastle
+802|PLAZA CASTILLA|cSd8dce0 wPe8ecf0 b2a6ac0 kRd0d4d8 lL
+805|SERRANO|cVf4f4f0 wPd8a878 b8a4a2a kN lL xo
+222|GRAN VIA|cVf4f4f0 wTf4f4f0 b2a6ac0 kN lL xo
+224|RETIRO|cVf4f4f0 wTe8ecec bd83a3a kN mtree,horse
+223|SOL|cVf4f4f0 wPf0f0ec bd83a3a kRd8dce0 lL psun,bear
+807|BANCO DE ESPANA|cVf4f4f0 wTf0ece4 bd83a3a kN xo mbull
+810|DELICIAS|cVf4f4f0 wTf0ece4 bf0c830 kN xo ptrain
+814|CROIX-ROUSSE|cVd8d4cc wKb8a898 bf08030 kN lS pflower xd
+228|HOTEL DE VILLE|cFd8d4cc wPd8a868 bd83a3a kRc8a078 ptemple
+227|VIEUX LYON|cVd8d4cc wPc8b8a0 b3a9a5a kRb88a58 lS pmask,lion xd
+226|CORDELIERS|cFd8d4cc wPc8a078 bd83a3a kRc86a30
+817|BELLECOUR|cFd8d4cc wPd8c8b0 bd83a3a kRc86a30 phorse
+819|GUILLOTIERE|cFd8d4cc wPb8b8a0 b3a9a5a kRc8b8a0 xd
+822|PERRACHE|cFd8d4cc wPd8b080 bd83a3a kRc86a30 ptrain
+826|GRUENEBURGWEG|cFd8dcd8 wTd8a878 bc87a48 kTd8a878 pmask
+829|ALTE OPER|cVc8c4b8 wPc8b8a0 b8a6a4a kN lS pmusic xe
+230|KONSTABLERWACHE|cFc8d4d4 wT4a9a98 b2a7a78 kT4a9a98
+231|DOM ROEMER|cVd8c8b0 wBa85038 b7a3424 kPb06048 lS pcastle,ruin
+831|WILLY-BRANDT-PL|cFc8d4d4 wPd8d8d0 b2a5a9a kTe8c830 mmask
+232|HAUPTWACHE|cFc8d4d4 wTe8e4dc bd83a3a kT3a6a9a xo
+834|SCHWEIZER PLATZ|cVd8d8d0 wBc8b8a0 bd83a3a kPc8b090 lS
+838|BORGWEG|cFe0e0dc wTf0e8d0 bf0c030 kI5a7a5a
+841|STEPHANSPLATZ|cFe0e0dc wTd8d0c0 bd83a3a kI7a5a3a
+234|JUNGFERNSTIEG|cS5a6a8a wPd0d8e0 b2a4a8a kRc8d0d8 lL pbird
+235|ST PAULI|cFe0e0dc wTe8dcc0 bd83a3a kI8a3a34 pmusic
+843|MOENCKEBERGSTR|cFe0e0dc wTc8d0b8 bd83a3a kI5a7a5a pboat
+236|UEBERSEEQUARTIER|cW2a6a9a wZ1c5a9a b5ac0e0 kN f8a9298 lL mfish,wave xe
+846|HAFENCITY UNI|cS3a2a34 wR5a3a38 be84a9a kN lX xe
+850|FOOT OF THE WALK|cG wBa89880 b8a2a3a kI5a5a60
+853|ST ANDREW SQUARE|cG wBa89880 b8a2a3a kI5a5a60 pknight
+238|PRINCES STREET|cG wBa89880 b8a2a3a kI5a5a60 pclock
+239|WAVERLEY|cXa8b8b8 wBb8a488 b8a2a3a kI7a3a3a lG pbook
+240|HAYMARKET|cG wBa89880 b8a2a3a kI5a5a60
+855|WEST END|cG wBa89880 b8a2a3a kI5a5a60 pheart
+858|MURRAYFIELD|cG wBa89880 b8a2a3a kI5a5a60 pball
+862|TRIANGLEN|cXd8dcdc wPd0d4d0 b8a8a88 kN fa8acac lL xd phands
+865|NORREPORT|cXd8dcdc wCc0c4c4 bd83a3a kN fb0b4b4 lL xd
+244|KONGENS NYTORV|cXd8dcdc wCc0c4c4 b5a6a70 kN fb0b4b4 lL xd pcrown
+243|GAMMEL STRAND|cXd8dcdc wPe0e4e0 b6aa8c8 kN fa8acac lL xd mwave,circles
+867|RADHUSPLADSEN|cXd8dcdc wP3a3a3c b1c1c1e kN fa8acac lL xd xe
+242|KOBENHAVN H|cXd8dcdc wPc83028 b9a2020 kN fa8acac lL xd xe
+870|ISLANDS BRYGGE|cXd8dcdc wCc0c4c4 b8a9090 kN fb0b4b4 lL xd
+874|ODENPLAN|cVe0e4e8 wTe8ecec b3a9a5a kRd8dce0 lX xe
+246|T-CENTRALEN|cK3a78c8 wKe8f0f8 b2a5ab0 kKe8f0f8 lS xv
+877|KUNGSTRADGARDEN|cK4a8a5a wKb8503c b3a8a5a kKe8e0d0 fd8d0c0 lS mface,vase,leaf xe
+248|STADION|cK5ab0e0 wK5ab0e0 bf0c030 kN lS mrainbow,flower xe
+247|GAMLA STAN|cBb0aca4 wPd8d8d4 bd83a3a kSc8c4bc pstar8
+879|SLUSSEN|cFd8d8d4 wTe8e4d8 bd83a3a kRc8ccd0
+882|MARIATORGET|cVd8d4cc wPd8c8b0 bd83a3a kPc8b8a0 fa89888 pface
+886|SOGNSVANN|cG wPa85a38 bd83a3a kI5a3a2a ptree
+889|MAJORSTUEN|cG wPe0d8c8 bd83a3a kI4a5a5a
+251|GRONLAND|cFc8b8a0 wPd8c8a8 bd83a3a kRc8b898
+250|NATIONALTHEATRET|cSc0c8cc wPd8d4cc bd83a3a kRd0c8b8 lL pmask
+891|STORTINGET|cFc8b8a0 wPc86a38 bf0a050 kRd8c8b0 plion
+252|AKER BRYGGE|cG wXd0e0e8 b3a8ab8 kRd0d4d8 pboat
+894|TOYEN|cBa8a49c wKa89c90 bd83a3a kRc8b898
+898|HAKANIEMI|cKa8a49c wPe0d8c8 bf07818 kPd8d0c0 lS
+901|KAMPPI|cSb0a898 wPc88a50 bf07818 kPc8b8a0 lS
+254|RAUTATIENTORI|cKb0a898 wPa8502c bf07818 kPb06a40 lS
+255|HELSINKI UNI|cVd8d4cc wPf0ece4 bf07818 kPe8e0d0 lS pbook
+903|RUOHOLAHTI|cVe0dcd4 wPd8d8d0 bf07818 kPd8d0c0 lL psun
+906|LAUTTASAARI|cKa8a8a4 wPe8e8e4 bf07818 kPe0dcd4 lL pbird
+256|KULOSAARI|cG wCb8b8b4 bf07818 kSb0b4b4
+910|OBOLON|cFe8e8dc wMe0d4bc b8a7a4a kSe8dcc0 lL mleaf
+259|POSHTOVA PL|cFf0ece0 wMe8dcc8 bc88a40 kDe0c8a0 lL pbird
+913|ZOLOTI VOROTA|cVe8e4d8 wMe8e4dc bd8a840 kAe0dcd4 f8a7a68 lH pface,knight,castle
+258|KHRESHCHATYK|cVf4f4ec wMe4e4dc b3a7a5a kPd0d8d0 f7a5a50 lG mflower,star8
+260|DNIPRO|cG wMd8d4c8 b3a6ab0 kSd0ccc0 pbridge
+915|ARSENALNA|cVf8f4ec wMd8c0b0 b9a5a4a kWc89a80 f7a4a40 lL
+918|PECHERSKA|cVf0f0ec wMe0c8b0 bb8864a kPd8bca0 lL
+922|LUSAIL|cVf0e4cc wMe8dcc8 b8a2a44 kYf0e8d8 lC xd xe
+262|DECC|cVf0e4cc wMe8dcc8 b8a2a44 kYf0e8d8 lC xd ptower
+264|CORNICHE|cVf0e4cc wMe8dcc8 b8a2a44 kYf0e8d8 lC xd pboat
+925|AL BIDDA|cVf0e4cc wMe8dcc8 b3a9a5a kYf0e8d8 lC xd ptree
+263|SOUQ WAQIF|cVf0e4cc wMe0c8a0 bd8a840 kYf0e0c0 lC xd plantern,camel
+927|MSHEIREB|cVf4e8d0 wMf0e4d0 b8a2a44 kYf4ecdc lC xd pstar8
+930|RAS BU FONTAS|cG wXe8e4dc b8a2a44 kYf0e8d8 xd
+934|JAMARAT|cG wMf0ece4 b2a8a5a kSe8e0d0 xd
+937|MINA 3|cG wMf0ece4 b2a8a5a kSe8e0d0 xd
+266|MINA 2|cG wMf0ece4 b2a8a5a kSe8e0d0 xd
+267|MINA 1|cG wMf0ece4 b2a8a5a kSe8e0d0 xd
+939|MUZDALIFAH 3|cG wMf0ece4 b2a8a5a kSe8e0d0 xd
+268|MUZDALIFAH 1|cG wMf0ece4 b2a8a5a kSe8e0d0 xd
+942|ARAFAT 1|cG wMf0ece4 b2a8a5a kSe8e0d0 xd pmount
+946|SHENZHEN NORTH|cG wXd8e4e8 bd83a3a kYe8ecf0 ptrain xd
+271|DAFEN|cFe4ecf0 wPe0e4e4 b3a7ab8 kSe0e8e8 pface,flower,sun xd
+949|HUAQIANG NORTH|cSe0e8ec wPe0e4e8 b2a9a6a kSe0e8e8 lL pgear,atom xd
+270|CIVIC CENTER|cFe4ecf0 wPd8e4e0 b2a9a6a kSe0e8e8 lL pbird xd
+951|GANGXIA NORTH|cWf0f4f8 wPf0f4f4 b9ab0c0 kOf8f8f8 lR meye xde
+272|SHEKOU PORT|cSd8e4ec wPd0e0e8 b2a7ab8 kRe0e8f0 lL panchor,boat xd
+954|SEA WORLD|cWc8e4f0 wPc8e0ec b2a7ab8 kRe0e8f0 lL pboat,fish xd
+958|BAIYUN PARK|cFe8e8e4 wPd8e0d8 b2a5a9a kSe0e0d8 lL pmount xd
+274|TIYU XILU|cFe8e8e4 wPf0e0a0 bf0b820 kSe8e0c8 lL pball xd
+961|GONGYUANQIAN|cFe8e8e4 wPe0b8a8 bc83a3a kSe0d0c0 ppalm xd
+275|CHANGSHOU LU|cFe8e8e4 wPc8d8c0 b3a8a4a kSe0d8c8 plantern,house xd
+963|HAIZHU SQUARE|cFe8e8e4 wPd0dce8 b2a5a9a kSe0d8c8 pflower xd
+276|CANTON TOWER|cSe0e4e8 wPe0e4e8 bd83a9a kRe8ecf0 lC ptower xd
+966|CHANGGANG|cFe8e8e4 wPe0dcd0 bb0c030 kSe0d8c8 xd
+970|BOTANIC GARDENS|cSd8e4d8 wPc8d8c0 b3a8a5a kRe0e8e0 lL mlotus,leaf xd
+278|ORCHARD|cFe4e8ec wPe8d8b8 bd83a3a kRe8e0d0 lL pflower xd
+973|BUGIS|cFe4e8ec wPd8d0c0 b3a8a5a kRe0dcd0 lL pboat,hat xd
+975|BRAS BASAH|cXc8dce8 wPe0e4e8 bf0a028 kRe8ecf0 lL pwheat xd
+279|CHINATOWN|cFe4e8ec wPe8e0d0 b8a4a9a kRd83a30 lL pface,lantern xd
+280|BAYFRONT|cSe0e4e8 wPd8e0e8 b2a6ab8 kRe8ecf0 lL plotus xd
+978|HARBOURFRONT|cFe4e8ec wPc8dce8 b8a4a9a kRe0e4e8 lL pboat xd
+982|TAN CANG|cG wXe0e8f0 b2a6ac0 kYf0f0f0
+985|BA SON|cSe8ecf0 wPd8e4f0 b2a6ac0 kRf0f0f0 lL panchor,boat xd
+282|OPERA HOUSE|cSe8ecf0 wPf0e8d8 bd8b060 kRf0f0f0 lC pmusic,temple xd
+987|NGUYEN HUE|cSe8ecf0 wPe0e8f0 b2a6ac0 kRf0f0f0 lL plotus xd
+283|BEN THANH|cXf0ece0 wPe8e4d8 b2a6ac0 kLf4f0e8 lR plotus,clock xd
+284|VAN THANH PARK|cG wXe0e8f0 b2a6ac0 kYf0f0f0 ptree
+990|THAO DIEN|cG wXe0e8f0 b2a6ac0 kYf0f0f0
+994|CAU GIAY|cG wPd8e0dc b2a9a6a kRe0e4e4
+287|CAT LINH|cG wPc8d8d0 b3a9a5a kRd8e0dc ptemple
+997|LA THANH|cG wPc8d8d0 b3a9a5a kRd8e0dc
+288|THAI HA|cG wPc8d8d0 b3a9a5a kRd8e0dc
+286|LANG|cG wPc8d8d0 b3a9a5a kRd8e0dc
+999|THUONG DINH|cG wPc8d8d0 b3a9a5a kRd8e0dc
+1002|VAN QUAN|cG wPc8d8d0 b3a9a5a kRd8e0dc
+1006|TAYUMAN|cG wPe0dcc8 b3a9a4a kRc8c8c8
+1009|CARRIEDO|cG wPe0dcc8 b3a9a4a kRc8c8c8
+291|CENTRAL TERMINAL|cG wPe0dcc8 b3a9a4a kRc8c8c8 pclock
+1011|UN AVENUE|cG wPe0dcc8 b3a9a4a kRc8c8c8
+290|PEDRO GIL|cG wPe0dcc8 b3a9a4a kRc8c8c8
+292|VITO CRUZ|cG wPe0dcc8 b3a9a4a kRc8c8c8
+1014|AYALA|cFc8c4bc wTd8d0c0 b2a5ab0 kSb8b4ac
+1018|STADIUM|cG wXc8d8dc bd83a3a kI3a4a5a pball
+296|WATERFRONT|cG wXc8d8dc bd83a3a kI3a4a5a pboat
+295|STRAND|cG wXc8d8dc bd83a3a kI3a4a5a phouse
+294|LONG STREET|cG wXc8d8dc bd83a3a kI3a4a5a
+1021|ADDERLEY|cG wXc8d8dc bd83a3a kI3a4a5a pflower
+1023|KLOOF STREET|cG wXc8d8dc bd83a3a kI3a4a5a pmount
+1026|CAMPS BAY|cG wXc8d8dc bd83a3a kI3a4a5a ppalm,wave
+1030|DUPONT CIRCLE|cC wCb8b4ac bd82c3c kN lU xe
+299|FOGGY BOTTOM|cC wCb8b4ac b2a6ab8 kN lU xe
+1033|FARRAGUT NORTH|cC wCb8b4ac bd82c3c kN lU xe
+1035|METRO CENTER|cC wCb8b4ac bd82c3c kN lU xe
+298|SMITHSONIAN|cC wCb8b4ac bf08a28 kN lU xe
+300|LENFANT PLAZA|cC wCb8b4ac b3a9a5a kN lU xe
+1038|ANACOSTIA|cCd0ccc4 wTd8d0c4 b3a9a5a kN lU xe
+1042|LEES|cG wXd8e4e8 bd83a3a kRd8dce0
+303|RIDEAU|cBb8bcc0 wPd8b888 bd83a3a kSd0d4d8 lL pbridge,leaf
+302|PARLIAMENT|cBb8bcc0 wKc8b89c bd83a3a kSd0d4d8 lL pclock,leaf
+1045|UOTTAWA|cG wCc8ccd0 bd83a3a kRd8dce0 pbook
+304|LYON|cBb8bcc0 wPc8a878 bd83a3a kSd0d4d8 lL pcircles
+1047|BAYVIEW|cG wXd8e4e8 b3a9a5a kYd8b888
+1050|CARLETON|cG wCc8ccd0 b3a9a5a kRd8dce0 pbook
+1054|KAHAUIKI|cG wPe8ece8 b2a8ac8 kYf0f0f0 xd pfish
+307|AHUA|cG wPe8ece8 b2a8ac8 kYf0f0f0 xd plotus
+1057|LELEPAUA|cG wPe8ece8 b2a8ac8 kYf0f0f0 xd pplane
+1059|MAKALAPA|cG wPe8ece8 b2a8ac8 kYf0f0f0 xd panchor
+306|HALAWA|cG wPe8ece8 b2a8ac8 kYf0f0f0 xd pball
+308|KALAUAO|cG wPe8ece8 b2a8ac8 kYf0f0f0 xd pwave
+1062|WAIAWA|cG wPe8ece8 b2a8ac8 kYf0f0f0 xd psun`;
+const SPRT=`face d8b090 3a2a24 ffffff
+..+++++..
+.+++++++.
+.+#####+.
+.#+###+#.
+.#######.
+..##+##..
+..#+++#..
+...###...
+..ooooo..
+rabbit f8f8f4 d84a5a 3a7ac8
+.#...#...
+.#...#...
+.##.##...
+..###....
+.#+#+#...
+.#####...
+..ooo....
+.ooooo.#.
+..#.#....
+hat 3a2a3a d8a030 e8c8a0
+.........
+...###...
+..#####..
+..#####..
+..+++++..
+#########
+..ooooo..
+..ooooo..
+...ooo...
+flower e0486a f8d030 3a8a4a
+...##....
+.##++##..
+.#++++#..
+.##++##..
+...##....
+...o.....
+.oo.o....
+..ooo....
+...o.....
+tree 3a8a4a 6a4a30 8ac060
+...###...
+..##o##..
+.##o####.
+.#####o#.
+##o######
+.###+###.
+....+....
+....+....
+...+++...
+castle a88a68 3a2a24 d04038
+o...o...o
+#...#...#
+###.#.###
+#+#####+#
+#########
+##+###+##
+###+++###
+###+++###
+#########
+star5 f0c040 f8e898 c03028
+....#....
+....#....
+...#+#...
+#########
+.##+++##.
+..#+++#..
+..#####..
+.##...##.
+.#.....#.
+star8 e0b850 2a6a9a ffffff
+....#....
+.##.#.##.
+.#######.
+..##+##..
+####o####
+..##+##..
+.#######.
+.##.#.##.
+....#....
+boat f4f0e4 8a4a2a 4a9ad8
+....#....
+...##....
+..###.#..
+.####.##.
+#####.###
+.....+...
++++++++++
+.+++++++.
+ooooooooo
+fish f08030 1c2a4a f8f0e0
+.........
+..####..#
+.######.#
+#+######.
+###o####.
+.######.#
+..####..#
+.........
+.........
+horse c88a50 3a2a24 f0e0c0
+.......#.
+......###
+......#+#
+.######..
+########.
+#.#####..
+..#...#..
+..#...#..
+..+...+..
+lion e0a840 a85a28 3a2a24
+..+++++..
+.+++++++.
+.++###++.
+.+#o#o#+.
+.+#####+.
+.++#o#++.
+..+###+..
+...+++...
+.........
+dragon d83a30 f0c040 3a9a5a
+.##......
+#+###....
+.###.##..
+...#..##.
+..##...#.
+.##..###.
+.#..##...
+.####.+..
+...++....
+bird f4f4f0 4a8ad0 f0a030
+.........
+#.......#
+##.....##
+.###.###.
+..#####..
+...###o..
+...##....
+..#......
+.........
+book c83a40 f8f0d8 2a5a9a
+#.+.o.#.+
+#.+.o.#.+
+#+#o#+o#+
+#+#o#+o#+
+#+#o#+o#+
+#+#o#+o#+
+#+#o#+o#+
+#+#o#+o#+
++++++++++
+mask f4e8d0 c83a40 3a5aa8
+####.....
+#+#+#.ooo
+####.ooooo
+#+++ooo.o
+.##.ooooo
+....oo.oo
+....o.o.o
+.....ooo.
+.........
+music f8f0d8 e0a840 c83a40
+...#####.
+...#...#.
+...#...#.
+...#...#.
+.###.###.
+.###.###.
+.........
++.+.+.+.+
+.o.o.o.o.
+train c83a3a f8e8a0 3a3a48
+.........
+#########
+#+#+#+#+#
+#+#+#+#+#
+#########
+o#######o
+.oo...oo.
+.........
+ooooooooo
+bridge c04a38 8ab8d8 3a3a48
+.#.....#.
+.#.....#.
+###...###
+#.##.##.#
+#..###..#
+#########
+.#.....#.
+.#.....#.
++++++++++
+plane f4f8fc 3a6ab0 c8d4e0
+....#....
+....#....
+...###...
+.#######.
+#########
+....#....
+....#....
+..##+##..
+.........
+sun f8c030 f08030 fff0a0
+#...#...#
+.#..#..#.
+..+++++..
+..+ooo+..
+##+ooo+##
+..+ooo+..
+..+++++..
+.#..#..#.
+#...#...#
+mount 5a8a9a f4f8fc 3a6a4a
+.........
+....+....
+...+++.+.
+..+###+#+
+..######+
+.#######.
+#########
+ooooooooo
+ooooooooo
+temple e8dcc0 a89878 5a8ad0
+....#....
+..#####..
+#########
++#+#+#+#+
+.#.#.#.#.
+.#.#.#.#.
+.#.#.#.#.
+#########
++++++++++
+wheat e8b840 c83a30 f8e898
+#...+...#
+##.+++.##
+#...+...#
+.#..#..#.
+##..#..##
+.##.#.##.
+...###...
+..##o##..
+....#....
+torch f8a030 d83a28 d8b860
+....#....
+...##....
+...###...
+..#++#...
+..#++#...
+.ooooooo.
+..ooooo..
+...ooo...
+....o....
+camel d8a860 8a5a30 c83a40
+.........
+#..#..#..
+##.##.##.
+#.#oo###.
+..######.
+..######.
+..#.#.#..
+..#.#.#..
+.++++++++
+palm 3a9a4a 8a5a30 f0c040
+.##.##...
+#..#..##.
+.#####..#
+#..+..#..
+...+..#..
+...+.....
+....+....
+....+....
+ooooooooo
+pyramid e8c070 b88840 f8a030
+......oo.
+......oo.
+...#.....
+..##+....
+..##++...
+.###+++..
+.###++++.
+####+++++
+#########
+pharaoh e8b838 2a5aa8 c88850
+...###...
+..#+#+#..
+.#+#+#+#.
+.#ooooo#.
+.+o+o+o+.
+.#ooooo#.
+.+#ooo#+.
+.##+#+##.
+.#..#..#.
+ruin e8e0d0 b8a890 8a7a68
+.##......
+####..##.
+.##..####
+.++...++.
+.##...##.
+.++...++.
+.##...##.
+.++...++.
+#########
+vase c8602c 2a1c1c f0c890
+..#####..
+...###...
+.#.###.#.
+#.#####.#
+.#+++++#.
+..#+#+#..
+..#####..
+...###...
+..#####..
+carpet b02a34 e8b850 1c3a6a
+#########
+#+++++++#
+#+ooooo+#
+#+o+#+o+#
+#+o###o+#
+#+o+#+o+#
+#+ooooo+#
+#+++++++#
+#########
+crown f0c040 d83a40 4a8ad8
+.........
+#...#...#
+##.###.##
+#########
+#+#o#o#+#
+#########
+.........
+.........
+.........
+film d8d8d8 1c1c24 f0c040
+.#######.
+##.+.+.##
+#+++#+++#
+#.+###+.#
+#+++#+++#
+##.+.+.##
+.#######.
+......###
+........#
+ball f8f8f8 1c1c24 3a9a4a
+...###...
+.##+++##.
+.##+++##.
+###.+.###
+#+#####+#
+#+#####+#
+.#+#.#+#.
+..#####..
+ooooooooo
+deer c08848 f4e8d0 5a3a28
+o.o...o.o
+.oo...oo.
+..o###o..
+...#o#...
+...###...
+.#####...
+#####....
+.#.#.....
+.#.#.....
+elephant 98a0b0 f4f0e4 d84a5a
+.........
+..#####..
+.#ooooo##
+########+
+########.
+#######.#
+.##.##..#
+.##.##.#.
+.........
+lotus f088a8 f8d0dc 3a9a5a
+.........
+....#....
+.#.#+#.#.
+.##+++##.
+#+#+#+#+#
+.##+++##.
+..#####..
+ooooooooo
+..ooooo..
+lantern d8302c f0c040 8a1c1c
+....+....
+...+++...
+..#####..
+.##o#o##.
+.##o#o##.
+.##o#o##.
+..#####..
+...+++...
+...+.+...
+blossom f4a8c0 e05080 6a4a38
+.#..##...
+###.##.#.
+.#o.o.###
+..oo.o.#.
+.#.o+o...
+###oo.##.
+.#.o..##.
+...o.....
+...o.....
+pagoda c83a30 e8b850 3a3a48
+....+....
+..#####..
+...ooo...
+.#######.
+...ooo...
+#########
+..ooooo..
+..oo+oo..
++++++++++
+rainbow e84a3a f8c838 3a8ad8
+.........
+..#####..
+.#+++++#.
+#++ooo++#
+#+o...o+#
+#+o...o+#
+#+o...o+#
+.........
+.........
+wave 3a8ad8 f4f8fc 1c4a8a
+.........
+...###...
+..#+.##..
+.##...#..
+###.....#
+####..###
+#o###o###
+ooooooooo
+.o.o.o.o.
+leaf d8382c a82018 f8e0d0
+....#....
+...###...
+.#.###.#.
+.#######.
+#########
+..#####..
+.##.#.##.
+....+....
+....+....
+clock f4f0e4 1c1c24 d8b050
+..ooooo..
+.o#####o.
+o###+###o
+o###+###o
+o###+++#o
+o#######o
+.o#####o.
+..ooooo..
+.........
+knight a8b0c0 3a4050 c83a40
+...oo....
+..####...
+..#++#.#.
+..####.#.
+.#####+#.
+.#+##+.#.
+..####.#.
+..#..#...
+..#..#...
+moon f0c850 f8f4e4 2a6a9a
+..###..+.
+.##...+++
+##....+++
+##.....+.
+##.......
+##.......
+.##...#..
+..####...
+.........
+bull 4a3028 f4e8d0 c83a40
+o.......o
+oo.....oo
+.#######.
+.#+###+#.
+..#####..
+..#####..
+..#ooo#..
+...###...
+.........
+heart e0485a f8b0b8 8a1c2c
+.........
+.##...##.
+####.####
+#++######
+#########
+.#######.
+..#####..
+...###...
+....#....
+mosque e8e0d0 3a8aa8 e0b040
+o.......o
+#...+...#
+#..+++..#
+#.+++++.#
+#.+++++.#
+#########
+#.#o#o#.#
+#.#o#o#.#
+#########
+tower c8ccd4 d8443a 5a6474
+....+....
+....#....
+....#....
+...###...
+...o#o...
+....#....
+...###...
+...#.#...
+..##.##..
+eye f4f4f4 2a7ac8 1c1c24
+.........
+...###...
+.#######.
+##+++++##
+#++ooo++#
+##+++++##
+.#######.
+...###...
+.........
+hands f0c8a0 d8443a 3a7ac8
+.........
+#..#.#..#
+##.#.#.##
+####.####
+.###.###.
+.+++.ooo.
+.+++.ooo.
+.+++.ooo.
+.........
+circles 3a8ad8 f0b030 e0485a
+.##...++.
+#..#.+..+
+#..#.+..+
+.##...++.
+...oo....
+..o..o.##
+..o..o#..
+...oo.#..
+.......##
+cat f0a040 3a2a24 f8e8d0
+.#...#...
+.##.##...
+.#####...
+.#+#+#...
+.##o##..#
+..####..#
+..#####.#
+..#.#.##.
+.........
+bear 7a4a30 e8c8a0 1c1c24
+.#...#...
+.#####...
+.#o#o#...
+.##+##...
+..#####..
+.#######.
+.#######.
+..##.##..
+.........
+anchor 2a4a8a d8b050 f4f4f4
+...++....
+..+..+...
+...++....
+.######..
+...##....
+#..##..#.
+##.##.##.
+.######..
+...##....
+umbrella d8443a f4c8a0 3a3a48
+....o....
+..#####..
+.###+###.
+###+++###
+o...o...o
+....o....
+....o....
+..o.o....
+...o.....
+gear c88a48 8a5a28 f0d090
+...#.#...
+.#######.
+.##+++##.
+##+...+##
+.#+.o.+#.
+##+...+##
+.##+++##.
+.#######.
+...#.#...
+atom 4ab0e0 f0c040 f4f4f4
+..##.##..
+.#..#..#.
+#..#.#..#
+#.#.+.#.#
+.#.+o+.#.
+#.#.+.#.#
+#..#.#..#
+.#..#..#.
+..##.##..
+rocket f4f4f8 d83a30 f0a030
+....+....
+...+++...
+...###...
+...#o#...
+...###...
+..+###+..
+.++###++.
+....o....
+...o.o...
+lizard 3a9a5a f0c040 1c1c24
+.##......
+####.....
+.##.#....
+..####...
+.#####.#.
+...##....
+..#.##...
+.....#...
+......##.
+key e0b040 8a6a20 f4f4f4
+.###.....
+#...#....
+#...#....
+.###.....
+..#......
+..##.....
+..#......
+..##.....
+.........
+oil 3a3a44 c89a40 5a5a64
+......#..
+..#####.#
+.#..o..##
+#...o..#.
+#..o.o...
+...o.o...
+..o...o..
+..ooooo..
++++++++++
+house c86a48 f4d890 6a4030
+.........
+....o....
+..ooooo..
+.ooooooo.
+.#######.
+.#+#+#+#.
+.#######.
+.#+#o#+#.
+.###o###.
+flame f8a030 d83a28 fff0a0
+....#....
+...##....
+...###...
+..####.#.
+.##+####.
+.#++o+##.
+.#+ooo+#.
+..#ooo#..
+...###...
+car e04038 bfe0f0 1c1c24
+.........
+.........
+...####..
+..#+#++#.
+#########
+#########
+.oo...oo.
+.oo...oo.
+.........`;
 // ---------- the metro: go down, wait on the platform, take the right train (or the wrong one) ----------
 const MSTY={};for(const l of METROT.trim().split('\n')){const q=l.split('|'),h=i=>parseInt(q[i],16);MSTY[CITY.findIndex(c=>c.n===q[0])]={ce:q[1],cc:h(2),wa:q[3],wc:h(4),co:q[5],kc:h(6),fl:h(7),tb:h(8),t1:h(9),t2:h(10),de:q[11]}}
 const PW=320,PY=100,C_=(c,x,y,w,h,g)=>{x=Math.round(x);y=Math.round(y);w=Math.round(w);h=Math.round(h);if(w<1||h<1)return;if(COL){P=flat(c,c,1);rect(x,y,w,h);return}const l=(c>>16)*.3+(c>>8&255)*.59+(c&255)*.11;if(w>5&&h>5){rect(x,y,w,h,l>90?1:0);if(l>90)rect(x+1,y+1,w-2,h-2,0)}else rect(x,y,w,h,l>110?1:0)},
  dk_=(c,k=.3)=>mx(c,0x141020,k),lt_=(c,k=.3)=>mx(c,0xffffff,k),HUES=[0xd84a3a,0x3a7ac8,0x3a9a5a,0xe0a030,0x8a4aa8,0x2a9a9a,0xd86a9a];
-// the back of the station: ceiling, wall, track. One accent color for every station
-const plBack=s=>{const c=cityOf(s),m=MSTY[c],k=Math.max(0,lineOrder0(s).indexOf(s)),ac=c===1?[0x2a6a9a,0xb87a3a,0xc83a3a,0x8a6a4a,0x3f9a7a][k]:HUES[(k+c)%7],open=m.ce==='G',base=open?86:78;
- C_(0x0c0e18,0,8,PW,82);
- if(open){if(COL){for(let y=8;y<86;y++){P=flat(mx(0x5aa4e0,0xd8ecf4,(y-8)/70),0,1);rect(0,y,PW,1)}for(let i=0;i<22;i++){const h=12+hs(i,c,4)%30;C_(mx(0x8aa0b8,0xc8d4dc,hs(i,3)%4/4),i*15,86-h,14,h);for(let j=4;j<h-3;j+=5)for(let q=2;q<12;q+=4)if(hs(i,j,q)%3)C_(0xe4ecf0,i*15+q,86-h+j,2,2)}}else for(let i=0;i<22;i++){const h=12+hs(i,c,4)%30;rect(i*15,86-h,14,1);rect(i*15,86-h,1,h)}
-  C_(m.cc,0,10,PW,7);C_(dk_(m.cc,.35),0,17,PW,2);for(let x=0;x<PW;x+=20)C_(dk_(m.cc,.2),x,10,2,7);C_(m.wc,0,78,PW,8);C_(ac,0,76,PW,2)}
- else{const w=m.wa==='K'?0xd8d0c0:m.wc;C_(w,0,30,PW,48);
-  if(m.wa==='T'){C_(lt_(w,.25),0,30,PW,48);if(COL)for(let y=33;y<78;y+=4){C_(dk_(w,.12),0,y,PW,1);for(let x=(y>>2)%2*4;x<PW;x+=8)C_(dk_(w,.1),x,y-3,1,3)}C_(ac,0,36,PW,3);C_(lt_(ac,.4),0,39,PW,1);for(let x=0;x<PW;x+=6)C_(dk_(ac,.3),x,37,2,1)}
-  if(m.wa==='W'){for(let y=30;y<78;y+=4)for(let x=(y>>2)%2*4-4;x<PW;x+=8){C_(lt_(w,.5),x,y,7,1);C_(dk_(w,.14),x,y+3,7,1);C_(dk_(w,.1),x+7,y,1,4)}C_(ac,0,30,PW,2)}
-  if(m.wa==='P'){for(let x=0;x<PW;x+=24){C_(dk_(w,.22),x,30,1,48);C_(lt_(w,.22),x+1,30,1,48)}C_(ac,0,62,PW,5);C_(dk_(w,.25),0,48,PW,1)}
-  if(m.wa==='M'){for(let x=0;x<PW;x+=32){C_(x/32%2?dk_(w,.08):lt_(w,.12),x,30,32,48);C_(dk_(w,.25),x,30,1,48);for(let i=0;i<4;i++)C_(dk_(w,.14),x+4+hs(x,i)%24,34+i*11,5+hs(i,x)%5,1)}C_(ac,0,70,PW,8);C_(0xd8b060,0,69,PW,1);C_(0xd8b060,0,31,PW,1)}
-  if(m.wa==='B'){for(let y=30;y<78;y+=5)for(let x=(y/5|0)%2*7-7;x<PW;x+=14)C_(hs(x,y)%4?lt_(w,.1):dk_(w,.14),x+1,y+1,13,4);C_(ac,0,30,PW,2)}
-  if(m.wa==='K'){for(let i=0;i<150;i++){const r=hs(i,c,k);C_(r%2?lt_(w,.3):dk_(w,.16),r%PW,30+(r>>9)%46,6+(r>>15)%14,2+(r>>19)%4)}}
-  if(m.wa==='Z'){for(let y=30;y<78;y+=6)for(let x=0;x<PW;x+=6){const q=hs(x%24,y%18,c)%5;C_(q<2?w:q===2?lt_(w,.6):q===3?ac:lt_(w,.85),x,y,6,6);C_(dk_(w,.2),x,y,1,1)}C_(lt_(w,.8),0,30,PW,2);C_(lt_(w,.8),0,76,PW,2)}
-  // ceiling
-  const cc=m.ce==='K'?m.cc:m.cc;C_(cc,0,8,PW,22);if(m.ce==='F'){C_(dk_(cc,.25),0,28,PW,2);for(let x=0;x<PW;x+=40)C_(dk_(cc,.14),x,8,1,20);for(let x=8;x<PW;x+=40)C_(0xfffbe8,x,17,26,3)}
-  if(m.ce==='V'){for(let y=8;y<30;y++)C_(mx(dk_(cc,.42),lt_(cc,.25),(y-8)/22),0,y,PW,1);for(let x=0;x<PW;x+=40)C_(dk_(cc,.35),x,8,3,22);C_(0xfff6d8,0,27,PW,2)}
-  if(m.ce==='A'){for(let y=8;y<30;y++)C_(mx(dk_(cc,.2),lt_(cc,.35),(y-8)/22),0,y,PW,1);for(let x=0;x<PW;x+=16){C_(0xd8b060,x,28,10,2);C_(dk_(cc,.12),x+12,10,1,18)}}
-  if(m.ce==='C'){C_(cc,0,8,PW,34);for(let y=9;y<42;y+=8)for(let x=0;x<PW;x+=16){C_(dk_(cc,.45),x+2,y+1,13,6);C_(dk_(cc,.25),x+4,y+3,10,3)}C_(0xfff0c8,0,42,PW,2)}
-  if(m.ce==='K'){for(let x=0;x<PW;x++){const h=22+Math.sin(x*.05)*4+hs(x>>3,c)%5;C_(cc,x,8,1,h);if(hs(x,2)%5===0)C_(dk_(cc,.25),x,8+hs(x,4)%h,3,2)}}
-  // what makes it that city's station
-  if(/Z/.test(m.de)&&m.wa!=='Z')for(const x of[34,200]){C_(0xd8b060,x,38,72,28);for(let y=0;y<24;y+=3)for(let i=0;i<68;i+=3){const u=i/68*2-1,v=y/24,q=v<.35?0xe8c860:Math.abs(u)<.28&&v>.4?[ac,0xf0dcc0,0xd84a3a][hs(i>>2,y>>2,k)%3]:v>.75?0x3a7a4a:[0x4a9ac8,0x6ab4d8,lt_(ac,.3)][hs(i,y,k)%3];C_(q,x+2+i,40+y,3,3)}}
-  if(/V/.test(m.de))for(let i=0;i<5;i++){let x=20+i*64;for(let y=76;y>14;y--){x+=Math.sin(y*.13+i*2)*.9;C_(0x2a5ab0,x,y,2,1);if(y%9===0){C_(0x2a5ab0,x-6,y,5,2);C_(0x2a5ab0,x+3,y-3,5,2);C_(0x3a78c8,x-8,y-2,3,3)}}}
-  if(/M/.test(m.de))for(const x of[20,130,240]){C_(ac,x-2,42,tw(stName(s))+8,11);C_(lt_(ac,.5),x-2,42,tw(stName(s))+8,1);C_(0xf8f4e8,x,44,tw(stName(s))+4,7);if(COL)P=flat(dk_(ac,.5),0,1);text(stName(s),x+2,45,COL?1:0)}
-  if(/O/.test(m.de))for(let i=0;i<4;i++){const x=34+i*72,q=HUES[hs(i,s)%7];C_(0xf8f8f4,x,44,30,20);C_(q,x+2,46,26,16);C_(lt_(q,.6),x+5,49,hs(i,s,1)%12+8,4);C_(0xf8f8f4,x+5,56,16,2)}}
+// ---------- what every real station looks like inside: stat.txt has one line for each, spr.txt has the pictures on the walls ----------
+const MSPR={};{let k=null;for(const l of SPRT.trim().split('\n')){const q=l.trim().split(' ');if(q.length>1){k=MSPR[q[0]]={c:q.slice(1).map(v=>parseInt(v,16)),r:[]}}else k.r.push(l.trim())}}
+const LOOK={},RNAME={};for(const l of STATT.trim().split('\n')){const[i,n,t]=l.split('|');if(n!=='-')RNAME[i]=n;LOOK[i]=t}
+const LKC={},lookOf=s=>{if(LKC[s])return LKC[s];const c=cityOf(s),m=MSTY[c],k=Math.max(0,lineOrder0(s).indexOf(s)),o={ce:m.ce,cc:m.cc,wa:m.wa,wc:m.wc,co:m.co,kc:m.kc,fl:m.fl,ac:HUES[(k+c)%7],la:/H/.test(m.de)?'H':0,mo:0,fr:0,x:''};
+ for(const t of(LOOK[s]||'').split(' ')){const z=t[0],v=t.length>6?parseInt(t.slice(-6),16):-1;if(z==='c'){o.ce=t[1];if(v>=0)o.cc=v}else if(z==='w'){o.wa=t[1];if(v>=0)o.wc=v}else if(z==='k'){o.co=t[1];if(v>=0)o.kc=v}else if(z==='b')o.ac=v;else if(z==='f')o.fl=v;else if(z==='l')o.la=t[1];else if(z==='m'||z==='p'){if(!o.mo||z==='m')o.mo=t.slice(1).split(',');o.fr=z==='p'?1:0}else if(z==='x')o.x+=t.slice(1)}if(o.ce==='G'&&!/ lP| lG/.test(LOOK[s]))o.la=0;return LKC[s]=o};
+const mot=(n,x,y,k=2)=>{const q=MSPR[n];if(!q)return;q.r.forEach((r,j)=>{for(let i=0;i<9;i++){const h=r[i];if(h&&h!=='.'){const v=q.c[h==='#'?0:h==='+'?1:2];if(COL)C_(v,x+i*k,y+j*k,k,k);else rect(x+i*k,y+j*k,k,k,h==='+'?0:1)}}})};
+const YW=38,plBack0=s=>{const c=cityOf(s),m=lookOf(s),ac=m.ac,w=m.wc,cc=m.cc,open=m.ce==='G',base=open?86:78,no=/e/.test(m.x),HW=78-YW,ln=(y,h,v)=>C_(v,0,y,PW,h);
+ ln(8,82,0x0c0e18);
+ if(open){const nt=!isDay();if(COL)for(let y=8;y<86;y++)ln(y,1,nt?mx(0x0c1430,0x3a4468,(y-8)/78):mx(0x5aa4e0,0xd8ecf4,(y-8)/70));
+  for(let i=0;i<22;i++){const h=12+hs(i,s,4)%32;if(COL){C_(nt?mx(0x1c2440,0x2c3454,hs(i,3)%4/4):mx(0x8aa0b8,0xc8d4dc,hs(i,3)%4/4),i*15,86-h,14,h);for(let j=4;j<h-3;j+=5)for(let q=2;q<12;q+=4)if(hs(i,j,q)%3)C_(nt?0xf8d070:0xe4ecf0,i*15+q,86-h+j,2,2)}else{rect(i*15,86-h,14,1);rect(i*15,86-h,1,h)}}
+  ln(10,10,cc);ln(20,2,dk_(cc,.35));for(let x=0;x<PW;x+=20){C_(dk_(cc,.2),x,10,2,10);C_(dk_(cc,.4),x+9,22,1,3)}ln(66,20,w);ln(66,1,lt_(w,.4));for(let x=0;x<PW;x+=24)C_(dk_(w,.2),x,66,1,20);ln(82,2,ac);
+  if(m.wa==='B')for(let y=68;y<82;y+=4)for(let x=(y>>2)%2*5;x<PW;x+=10)C_(dk_(w,.18),x,y,1,3);
+  if(m.wa==='X')for(let x=0;x<PW;x+=24)C_(lt_(w,.6),x+5,69,2,9)}
+ else{ln(YW,HW,w);
+  if(m.wa==='T'){ln(YW,HW,lt_(w,.12));if(COL)for(let y=YW+3;y<78;y+=4){ln(y,1,dk_(w,.12));for(let x=(y>>2)%2*4;x<PW;x+=8)C_(dk_(w,.1),x,y-3,1,3)}if(!no){ln(YW+2,4,ac);ln(YW+6,1,lt_(ac,.4));for(let x=0;x<PW;x+=6)C_(lt_(ac,.35),x,YW+3,2,2);ln(75,3,ac)}}
+  if(m.wa==='W'){for(let y=YW;y<78;y+=4)for(let x=(y>>2)%2*4-4;x<PW;x+=8){C_(lt_(w,.5),x,y,7,1);C_(dk_(w,.14),x,y+3,7,1);C_(dk_(w,.1),x+7,y,1,4)}if(!no){ln(YW,3,ac);ln(75,3,ac)}}
+  if(m.wa==='P'){for(let x=0;x<PW;x+=20){C_(dk_(w,.2),x,YW,1,HW);C_(lt_(w,.25),x+1,YW,1,HW)}ln(YW+20,1,dk_(w,.16));if(!no){ln(72,4,ac);ln(71,1,lt_(ac,.5))}}
+  if(m.wa==='M'){for(let x=0;x<PW;x+=20){C_(x/20%2?dk_(w,.07):lt_(w,.1),x,YW,20,HW);C_(dk_(w,.22),x,YW,1,HW);for(let i=0;i<4;i++){const a=x+3+hs(x,i,s)%12,b=YW+3+i*9;C_(dk_(w,.13),a,b,5+hs(i,x)%4,1);C_(lt_(w,.3),a+3,b+1,3,1)}}if(!no){ln(70,8,ac);ln(69,1,lt_(ac,.5));ln(YW,2,lt_(w,.4))}}
+  if(m.wa==='B'){for(let y=YW;y<78;y+=5)for(let x=(y/5|0)%2*6-6;x<PW;x+=12)C_(hs(x,y)%4?lt_(w,.1):dk_(w,.14),x+1,y+1,11,4);if(!no)ln(YW,2,ac)}
+  if(m.wa==='K')for(let i=0;i<190;i++){const r=hs(i,s,5);C_(r%2?lt_(w,.22):dk_(w,.17),r%PW,YW+(r>>9)%36,6+(r>>15)%14,2+(r>>19)%4)}
+  if(m.wa==='Z'){for(let y=YW;y<78;y+=4)for(let x=0;x<PW;x+=4){const q=hs(x>>2,y>>2,s)%7;C_(q<3?w:q===3?lt_(w,.35):q===4?dk_(w,.18):q===5?lt_(w,.18):hs(x,y)%3?dk_(w,.08):ac,x,y,4,4)}if(!no)ln(75,3,ac)}
+  if(m.wa==='C'){for(let x=0;x<PW;x+=32){C_(dk_(w,.18),x,YW,1,HW);for(const a of[8,24])for(const b of[8,28])C_(dk_(w,.35),x+a,YW+b,2,2)}ln(YW+18,1,dk_(w,.15));if(!no)ln(74,3,ac)}
+  if(m.wa==='R'){for(let x=0;x<PW;x+=6){C_(lt_(w,.25),x,YW,2,HW);C_(dk_(w,.28),x+4,YW,2,HW)}if(!no)ln(72,4,ac);else for(let x=3;x<PW;x+=36)for(let y=YW+4;y<76;y+=8)C_(lt_(w,.5),x,y,2,2)}
+  if(m.wa==='X'){for(let y=YW;y<78;y++)ln(y,1,mx(lt_(w,.45),w,Math.abs(y-58)/20));for(let x=0;x<PW;x+=20){C_(dk_(w,.35),x,YW,1,HW);C_(lt_(w,.75),x+3,YW+3,1,HW-8)}if(!no)ln(75,3,ac)}
+  // the ceiling
+  ln(8,30,cc);
+  if(m.ce==='F'){ln(36,2,dk_(cc,.25));for(let x=0;x<PW;x+=20)C_(dk_(cc,.12),x,8,1,28);ln(26,1,dk_(cc,.12));for(let x=8;x<PW;x+=40)C_(0xfffbe8,x,29,26,3)}
+  if(m.ce==='V'){for(let y=8;y<38;y++)ln(y,1,mx(dk_(cc,.4),lt_(cc,.25),(y-8)/30));for(let x=0;x<PW;x+=40)C_(dk_(cc,.28),x,8,2,30);ln(36,2,0xfff6d8)}
+  if(m.ce==='A'){for(let y=8;y<38;y++)ln(y,1,mx(dk_(cc,.2),lt_(cc,.35),(y-8)/30));for(let x=0;x<PW;x+=60){for(let j=0;j<14;j++){const q=Math.sqrt(1-(j/14)**2)*24;C_(dk_(cc,.16),x+10-q,36-j,1,2);C_(dk_(cc,.16),x+10+q,36-j,1,2)}}for(let x=0;x<PW;x+=8){C_(0xd8b060,x,35,5,2);C_(lt_(cc,.6),x+5,33,2,2)}ln(37,1,0xb88840)}
+  if(m.ce==='C'){ln(8,42,cc);for(let y=9;y<50;y+=9)for(let x=0;x<PW;x+=18){C_(dk_(cc,.5-(y/200)),x+2,y+1,15,7);C_(dk_(cc,.25),x+4,y+4,11,3);C_(lt_(cc,.2),x+2,y+8,15,1)}ln(50,2,0xfff0c8);ln(52,3,lt_(w,.25))}
+  if(m.ce==='K'){for(let x=0;x<PW;x+=2){const h=28+Math.sin(x*.05+s)*4+hs(x>>3,s)%6;C_(cc,x,8,2,h);C_(dk_(cc,.2),x,7+h,2,1);if(hs(x,2)%4===0)C_(dk_(cc,.22),x,8+hs(x,4)%h,5,2);if(hs(x,6)%5===0)C_(lt_(cc,.22),x,8+hs(x,7)%h,4,2)}}
+  if(m.ce==='T'){ln(8,30,0x3a3a40);for(let x=0;x<PW;x+=15){for(let j=0;j<8;j++)C_(mx(0xb8b0a0,0x6a665e,j/8),x+j/2,20+j,13-j,1);C_(dk_(m.kc,.35),x-2,18,4,18);C_(m.kc,x-3,34,6,2)}for(let x=16;x<PW;x+=45)C_(0xfffbe8,x,31,22,2);ln(36,2,m.kc)}
+  if(m.ce==='S'){for(let x=0;x<PW;x+=4)C_(dk_(cc,.3),x,8,1,28);for(let x=0;x<PW;x+=20)C_(lt_(cc,.35),x+1,8,2,28);ln(35,3,dk_(cc,.35));for(let x=10;x<PW;x+=40)C_(0xfffbe8,x,27,18,2)}
+  if(m.ce==='B'){for(let x=0;x<PW;x+=24){C_(dk_(cc,.38),x+8,8,16,27);C_(lt_(cc,.2),x,8,2,28);C_(dk_(cc,.18),x+6,8,2,28)}ln(34,4,cc);ln(34,1,lt_(cc,.25));ln(37,1,dk_(cc,.35))}
+  if(m.ce==='X'){for(let y=8;y<38;y++)ln(y,1,mx(isDay()?0x7ab8e8:0x18204a,isDay()?0xe4f2f8:0x3a4a78,(y-8)/30));for(let x=0;x<PW;x+=20){C_(cc,x,8,2,30);for(let j=0;j<14;j++)C_(dk_(cc,.15),x+j*1.4,36-j*2,1,2)}ln(22,1,cc);ln(35,3,cc)}
+  if(m.ce==='N'){for(let y=8;y<38;y++)ln(y,1,mx(dk_(cc,.35),cc,(y-8)/30));for(let y=11;y<36;y+=5)for(let x=(y/5|0)%2*5;x<PW;x+=10){C_(0xffe8a0,x+4,y,2,2);if(hs(x,y)%4===0){C_(0xffe8a0,x+3,y,4,1);C_(0xfffbe8,x+4,y-1,1,4)}}ln(36,2,0xe0b850)}
+  if(m.ce==='W'){for(let x=0;x<PW;x+=2)for(let k=0;k<4;k++){const y=11+k*7+Math.sin(x*.06+k*.9)*3;C_(k%2?lt_(cc,.45):dk_(cc,.2),x,y,2,2)}ln(36,2,lt_(cc,.5))}
+  if(m.ce==='Z'){for(let y=12;y<34;y+=11)for(let x=(y%2)*9;x<PW;x+=18){if(COL)P=flat(0x9aa4b0,0,1);disc(x+8,y+4,4);C_(0x3a3a4a,x+6,y+2,2,2);C_(0x3a3a4a,x+9,y+2,2,2);C_(0x3a3a4a,x+6,y+5,2,2);C_(0x3a3a4a,x+9,y+5,2,2)}ln(36,2,ac)}
+ }
+ // vines, name tablets and posters
+ if(/v/.test(m.x)&&COL)for(let i=0;i<6;i++){let x=24+i*54;for(let y=76;y>9;y--){x+=Math.sin(y*.13+i*2)*.9;const v=y>40?0x2a5ab0:0xf0f6fc;C_(v,x,y,2,1);if(y%8===0){C_(v,x-6,y,5,2);C_(v,x+3,y-3,5,2);C_(v,x-8,y-2,3,3);C_(v,x+7,y-5,3,3)}}}
+ const yy=open?46:47;
+ if(m.mo)[40,100,160,220,280].forEach((x,i)=>{const n=m.mo[i%m.mo.length];if(m.fr||open){C_(dk_(ac,.25),x-13,yy-3,26,24);C_(mx(mx(ac,0x14182c,.55),0xffffff,MSPR[n]&&((MSPR[n].c[0]>>8&255)<120)?.72:.02),x-11,yy-1,22,20);if(COL)C_(lt_(ac,.55),x-13,yy-3,26,1)}mot(n,x-9,yy)});
+ else if(/o/.test(m.x))for(let i=0;i<5;i++){const x=40+i*60,q=HUES[hs(i,s)%7];C_(0xf8f8f4,x-15,48,30,20);C_(q,x-13,50,26,16);C_(lt_(q,.6),x-10,53,hs(i,s,1)%12+8,4);C_(0xf8f8f4,x-10,60,16,2)}
  // the far track
- C_(0x24222c,0,base,PW,90-base);C_(0x8a8e98,0,87,PW,1);for(let x=2;x<PW;x+=9)C_(0x5a5048,x,88,5,1)};
+ ln(base,90-base,0x24222c);ln(87,1,0x8a8e98);for(let x=2;x<PW;x+=9)C_(0x5a5048,x,88,5,1)};
 // what stands in front of the far train: columns, lamps, the platform
-const plFront=s=>{const c=cityOf(s),m=MSTY[c],k=Math.max(0,lineOrder0(s).indexOf(s)),ac=c===1?[0x2a6a9a,0xb87a3a,0xc83a3a,0x8a6a4a,0x3f9a7a][k]:HUES[(k+c)%7],f=m.fl;
- C_(f,0,90,PW,17);C_(lt_(f,.25),0,90,PW,1);C_(0xf0c830,0,92,PW,1);for(let x=0;x<PW;x+=20)C_(dk_(f,.12),x,93,1,12);C_(dk_(f,.1),0,98,PW,1);if(/M|A/.test(m.wa+m.ce))for(let x=0;x<PW;x+=40)C_(lt_(f,.2),x+4,94,18,3);C_(0xf0c830,0,104,PW,1);C_(dk_(f,.55),0,107,PW,3);
- C_(0x1c1a24,0,110,PW,18);C_(0x8a8e98,0,120,PW,1);C_(0x8a8e98,0,125,PW,1);for(let x=0;x<PW;x+=9)C_(0x5a5048,x,121,5,2);
- const kc=m.kc;for(let x=70;x<PW-20;x+=60){if(m.co==='I'){C_(kc,x-3,22,7,70);C_(lt_(kc,.3),x-3,22,1,70);C_(dk_(kc,.4),x-1,22,3,70);C_(kc,x-5,22,11,3);C_(kc,x-5,89,11,3);for(let y=28;y<88;y+=8)C_(lt_(kc,.5),x+2,y,1,1)}
-  if(m.co==='R'){C_(kc,x-4,20,9,72);C_(lt_(kc,.4),x-3,20,2,72);C_(dk_(kc,.35),x+3,20,2,72);C_(ac,x-4,60,9,3)}
-  if(m.co==='S'){C_(kc,x-5,20,11,72);C_(lt_(kc,.35),x-5,20,2,72);C_(dk_(kc,.3),x+3,20,3,72);C_(dk_(kc,.2),x-7,20,15,3);C_(dk_(kc,.35),x-7,89,15,3);if(m.wa==='M')for(let y=30;y<86;y+=9)C_(dk_(kc,.12),x-3+y%4,y,3,1)}
-  if(m.co==='P'){C_(kc,x-10,20,21,72);C_(lt_(kc,.35),x-10,20,2,72);C_(dk_(kc,.3),x+8,20,3,72);C_(0xd8b060,x-12,20,25,2);C_(0xd8b060,x-12,34,25,2);C_(dk_(kc,.4),x-12,88,25,4);C_(lt_(kc,.55),x-5,40,11,20);C_(0xd8b060,x-3,43,7,12);for(const d of[-1,1])for(let j=0;j<12;j++)C_(lt_(m.cc,.1),d<0?x-10-(12-j):x+11,20+j,12-j,1)}
-  if(m.co==='G'){C_(0xf0f8fc,x-5,22,11,68);for(let y=24;y<88;y+=4){C_(0xbfe4f0,x-4,y,9,2);C_(0xffffff,x-3,y,2,2)}C_(0xd8b060,x-7,20,15,3);C_(0xd8b060,x-7,88,15,4)}}
- for(let x=40;x<PW;x+=60){if(/H/.test(m.de)){C_(0xd8b060,x,8,1,14);C_(0xffe8a0,x-7,22,15,3);C_(0xd8b060,x-9,25,19,1);C_(0xfff6d8,x-5,19,11,3);C_(0xfff6d8,x-2,26,5,2);for(const d of[-8,0,8])C_(0xfffbe8,x+d-1,20,3,2)}else if(/L/.test(m.de)){C_(ac,x-16,24,33,4);C_(lt_(ac,.55),x-15,28,31,1)}}
- // benches, a bin and the way out
+const plFront0=s=>{const c=cityOf(s),m=lookOf(s),ac=m.ac,f=m.fl,kc=m.kc,open=m.ce==='G',T0=open?20:18,ln=(y,h,v)=>C_(v,0,y,PW,h);
+ ln(90,17,f);ln(90,1,lt_(f,.25));ln(92,1,0xf0c830);for(let x=0;x<PW;x+=20)C_(dk_(f,.12),x,93,1,12);ln(98,1,dk_(f,.1));if(/M|Z/.test(m.wa)||/A|N/.test(m.ce))for(let x=0;x<PW;x+=40){C_(lt_(f,.22),x+8,95,24,1);C_(lt_(f,.22),x+8,101,24,1);C_(lt_(f,.35),x+18,96,4,5);C_(dk_(f,.25),x+13,97,3,3);C_(dk_(f,.25),x+24,97,3,3)}ln(104,1,0xf0c830);ln(107,3,dk_(f,.55));
+ ln(110,18,0x1c1a24);ln(120,1,0x8a8e98);ln(125,1,0x8a8e98);for(let x=0;x<PW;x+=9)C_(0x5a5048,x,121,5,2);
+ for(let i=0,x=70;x<PW-20;x+=60,i++){const H=91-T0,bar=(a,w,v,y=T0,h=H)=>C_(v,x+a,y,w,h),cap=(a,w,v=dk_(kc,.22))=>{C_(v,x+a,T0,w,3);C_(dk_(kc,.35),x+a,89,w,3)};
+  if(m.co==='I'){bar(-3,7,kc);bar(-3,1,lt_(kc,.3));bar(-1,3,dk_(kc,.4));cap(-5,11,kc);for(let y=28;y<88;y+=8)C_(lt_(kc,.5),x+2,y,1,1)}
+  if(m.co==='R'){bar(-4,9,kc);bar(-3,2,lt_(kc,.4));bar(3,2,dk_(kc,.3));C_(ac,x-4,62,9,2)}
+  if(m.co==='S'){bar(-5,11,kc);bar(-5,2,lt_(kc,.35));bar(3,3,dk_(kc,.25));cap(-6,13);if(m.wa==='M')for(let y=28;y<86;y+=9)C_(dk_(kc,.12),x-3+y%4,y,3,1)}
+  if(m.co==='T'){bar(-5,11,kc);if(COL)for(let y=T0;y<90;y+=3)for(let q=-5;q<6;q+=3)C_(hs(q+9,y,s)%3?lt_(kc,.14):dk_(kc,.16),x+q,y,2,2);bar(3,3,dk_(kc,.2));cap(-6,13,lt_(kc,.35))}
+  if(m.co==='C'){const v=[kc,ac,lt_(kc,.35),mx(kc,ac,.5)][i%4];bar(-4,9,v);bar(-3,2,lt_(v,.45));if(COL)for(let y=30;y<86;y+=8)mot(['flower','blossom'][y/8&1],x-4,y,1)}
+  if(m.co==='H'){bar(-6,7,kc);bar(1,6,0xa8b0b8);bar(2,2,0xf0f4f8);bar(-6,1,lt_(kc,.4));cap(-7,15,0x8a929a);for(let y=30;y<86;y+=9)C_(dk_(kc,.14),x-5+y%3,y,4,1)}
+  if(m.co==='W'){bar(-11,23,kc);bar(-11,2,lt_(kc,.25));bar(9,3,dk_(kc,.25));bar(-3,1,dk_(kc,.14));bar(4,1,dk_(kc,.14));C_(ac,x-11,58,23,3)}
+  if(m.co==='P'||m.co==='A'){const w=m.co==='P'?10:4;bar(-w,w*2+1,kc);bar(-w,2,lt_(kc,.35));bar(w-2,3,dk_(kc,.25));for(const d of[-1,1])for(let j=0;j<16;j++){const q=Math.round((30-w)*(1-Math.sqrt(1-((16-j)/16)**2)));if(q>0){C_(lt_(kc,.12),d<0?x-w-q:x+w+1,T0+j,q,1);if(COL)C_(m.co==='A'?0xe8ecf0:0xd8b060,d<0?x-w-q:x+w+q,T0+j,1,1)}}C_(dk_(kc,.4),x-w-2,88,w*2+5,4);if(m.co==='P'){if(m.wa==='M')for(let y=40;y<86;y+=8)C_(dk_(kc,.1),x-7+y%5,y,8,1);if(m.la!=='L'){C_(0xd8b060,x-4,52,9,1);C_(0xfff4d0,x-2,46,5,6);C_(0xd8b060,x,53,1,4)}else C_(ac,x-9,84,19,2)}else{bar(-1,2,0xf4f8fc);for(let y=36;y<88;y+=6)C_(dk_(kc,.3),x-4,y,9,1)}}
+  if(m.co==='D'){bar(-5,11,kc);for(let q=-4;q<6;q+=3)bar(q,1,dk_(kc,.2));C_(0xd8b060,x-8,T0+2,17,2);C_(lt_(kc,.35),x-7,T0+4,15,3);C_(0xd8b060,x-6,T0+7,13,1);C_(lt_(kc,.2),x-7,86,15,3);C_(dk_(kc,.3),x-8,89,17,3)}
+  if(m.co==='O'){for(let y=T0;y<91;y++){const w=Math.round(3+5*((y-55)/36)**2);C_(kc,x-w,y,w*2+1,1);C_(lt_(kc,.45),x-w+1,y,2,1);C_(dk_(kc,.25),x+w-1,y,2,1)}}
+  if(m.co==='L'){for(let y=T0;y<91;y++){const w=y<36?5+Math.round((36-y)*.75):y>86?7:4+(y<60?1:0);C_(kc,x-w,y,w*2+1,1);C_(lt_(kc,.4),x-w+1,y,2,1);C_(dk_(kc,.22),x+w-1,y,2,1)}if(COL){C_(0xfff8e0,x-15,T0,31,2);for(let q=-6;q<8;q+=4)C_(dk_(kc,.14),x+q,T0+3,1,12);C_(ac,x-5,38,11,2)}}
+  if(m.co==='N'){}
+  if(m.co==='Y'||m.co==='V'){const u=m.co==='V'?88:52;bar(-3,7,kc,u,91-u);bar(-2,2,lt_(kc,.4),u,91-u);for(let j=0;j<u-T0;j++){const q=j*(m.co==='V'?.34:.62);for(const d of[-1,1]){C_(kc,x+d*q-1,u-j,4,1);C_(lt_(kc,.35),x+d*q-1,u-j,1,1)}}if(m.co==='Y')bar(-1,3,kc,T0,u-T0)}
+  if(m.co==='K'){for(let y=T0;y<91;y++){const w=8+Math.round(Math.abs(y-58)*.16)+hs(y>>2,i,s)%3;C_(kc,x-w,y,w*2+1,1);C_(lt_(kc,.3),x-w+1,y,3,1);C_(dk_(kc,.2),x+w-4,y,4,1);if(hs(y,i)%6===0)C_(dk_(kc,.18),x-4+hs(y,3)%6,y,5,1)}if(/v/.test(m.x))for(let y=30;y<86;y+=9){C_(0x2a5ab0,x-5,y,4,3);C_(0x2a5ab0,x+2,y+4,4,3)}}}
+ // lamps
+ for(let i=0,x=100;x<PW;x+=60,i++){const Y=T0;
+  if(m.la==='H'){C_(0xd8b060,x,8,1,Y-4);C_(0xffe8a0,x-9,Y+7,19,3);C_(0xd8b060,x-11,Y+10,23,1);C_(0xfff6d8,x-6,Y+4,13,3);C_(0xfff6d8,x-3,Y+11,7,2);for(const d of[-10,-5,0,5,10])C_(0xfffbe8,x+d-1,Y+4+Math.abs(d)/5,2,3)}
+  if(m.la==='L')C_(0xfffbe8,x-22,Y+3,44,2),C_(dk_(m.cc,.3),x-22,Y+5,44,1);
+  if(m.la==='G'){C_(0x4a4038,x,8,1,Y-2);if(COL)P=flat(0xfff4d0,0,1);disc(x,Y+9,3);C_(0xffffff,x-1,Y+7,2,2)}
+  if(m.la==='P'){C_(0x3a2a20,x,8,1,Y-3);C_(0xd84a30,x-4,Y+5,9,8);C_(0xffd880,x-2,Y+6,5,6);C_(0x3a2a20,x-4,Y+4,9,1);C_(0x3a2a20,x-4,Y+13,9,1)}
+  if(m.la==='R')for(let a=0;a<24;a++)C_(0xfffbe8,x+Math.cos(a/12*Math.PI)*17,Y+8+Math.sin(a/12*Math.PI)*4,2,1);
+  if(m.la==='B'){for(let j=0;j<9;j++){const q=Math.sqrt(1-(j/9)**2)*19;C_(mx(0x5a8ac0,0xf8f0d8,j/12),x-q,Y+12-j,q*2,1)}C_(0xd8b060,x-20,Y+13,40,1);if(COL){C_(0xf0c060,x-4,Y+6,3,2);C_(0xd8584a,x+2,Y+8,4,2)}}
+  if(m.la==='S'){C_(0xfff0b8,x-31,41,3,3);C_(0xfff0b8,x+28,41,3,3)}
+  if(m.la==='T')for(const d of[-22,22]){C_(0xc8a050,x+d,48,2,10);C_(0xfff4c8,x+d-1,42,4,5)}
+  if(m.la==='F'){for(let j=-3;j<4;j++){C_(0xfffbe8,x+j*7-2,Y+4+Math.abs(j),5,1);C_(0xf0c070,x+j*7,8,1,Y-4+Math.abs(j))}for(let j=0;j<5;j++)C_([0xf07a5a,0x7ac8f0,0xf0d060,0x8ae08a,0xf0a0d0][j],x-14+j*7,Y+8,3,3)}
+  if(m.la==='C'){for(let j=0;j<11;j++){const l=3+hs(j,i)%9;C_(0xd8e4f0,x-20+j*4,Y,1,l);C_(0xfff8dc,x-21+j*4,Y+l,3,3)}}
+  if(m.la==='X'){const v=[0xe84a9a,0x4a9ae8,0xf0a030,0x5ac88a][(i+(T>>7))%4];C_(v,x-24,Y+1,48,11);C_(lt_(v,.5),x-22,Y+3,44,6);C_(lt_(v,.8),x-22,Y+3,44,1)}
+  if(m.la==='U'){C_(0xfff0c8,x-1,60,2,2);C_(0x5a4a3a,x-3,62,6,29)}
+  if(m.la==='N'){C_(0xfffbf0,x-20,Y,40,2)}}
+ // benches and the way out
  for(const x of[112,232]){C_(0x6a5038,x-10,87,21,2);C_(0x4a3828,x-8,89,1,3);C_(0x4a3828,x+7,89,1,3)}
  C_(0x3a3e48,0,38,28,54);C_(0x14161e,3,42,22,50);for(let i=0;i<7;i++)C_(mx(0x5a5e68,0xb8bcc4,i/7),3+i*3,88-i*6,22-i*3,4);C_(0x2a9a50,2,30,24,8);if(COL)P=flat(0xffffff,0,1);text('EXIT',7,32,COL?1:0);
- if(/D/.test(m.de)){for(let x=36;x<PW;x+=26){C_(0xc8d0d8,x-1,54,2,37);if(COL){for(let y=57;y<90;y++)for(let i=x+1;i<x+25;i+=4)if((i+y)%16===0)C_(0xe8f4fc,i,y,2,1)}}C_(0xd8dce4,30,51,PW-30,4);C_(ac,30,54,PW-30,1);C_(0xc8d0d8,30,89,PW-30,2)}};
+ if(/[dg]/.test(m.x)){if(/g/.test(m.x)){for(let x=30;x<PW;x+=26){C_(dk_(m.wc,.1),x,56,26,34);C_(lt_(m.wc,.2),x,56,1,34);C_(0x5a5a60,x+6,60,14,30);C_(0x7a7a82,x+7,61,6,29);C_(0x7a7a82,x+14,61,5,29)}}else for(let x=36;x<PW;x+=26){C_(0xc8d0d8,x-1,62,2,29);if(COL)for(let y=65;y<90;y++)for(let i=x+1;i<x+25;i+=4)if((i+y)%16===0)C_(0xe8f4fc,i,y,2,1)}C_(0xd8dce4,30,59,PW-30,4);C_(ac,30,62,PW-30,1);C_(0xc8d0d8,30,89,PW-30,2)}
+ // the name of the station
+ {const n=stName(s),w=tw(n)+8;for(const x of[100,220]){const a=x-(w>>1);if(COL)P=c?flat(0xffffff,metroC(c),1):flat(0xffffff,0x14161e,1);rect(a,T0+14,w,9,0);if(!COL)box(a,T0+14,w,9);text(n,a+4,T0+16)}}};
+// each picture is drawn once and kept, so phones stay fast
+const PLB=new Map(),plBake=(f,k,s)=>{const K=k+s+'|'+VER+'|'+isDay()+'|'+S.pal+(LOOK[s]&&/lX/.test(LOOK[s])?T>>7&3:'');let o=PLB.get(K);if(!o){o={f:new Uint8Array(PW*H),c:new Uint32Array(PW*H)};const kf=fb.slice(),kc=cb.slice(),ox=OX,oy=OY,p0=P;OY=0;for(let t=0;t<PW/W;t++){OX=t*W;fb.fill(9);f(s);for(let y=0;y<H;y++){o.f.set(fb.subarray(y*W,y*W+W),y*PW+t*W);o.c.set(cb.subarray(y*W,y*W+W),y*PW+t*W)}}fb.set(kf);cb.set(kc);OX=ox;OY=oy;P=p0;if(PLB.size>5)PLB.delete(PLB.keys().next().value);PLB.set(K,o)}
+ for(let y=0;y<H;y++){let i=y*W,j=y*PW+OX;for(let x=0;x<W;x++,i++,j++)if(o.f[j]!==9){fb[i]=o.f[j];cb[i]=o.c[j]}}},plBack=s=>plBake(plBack0,'b',s),plFront=s=>plBake(plFront0,'f',s);
 // a train of this city, 240 wide; op: 0 shut to 9 open
 const plTrain=(c,x,y,op,front)=>{const m=MSTY[c],H=34,b=m.tb,win=0xffe9b0;for(let k=0;k<3;k++){const X=x+k*80;C_(0x16181f,X+4,y,72,3);for(const w of[10,22,56,68]){if(COL)P=flat(0x3a3c46,0x3a3c46,1);disc(X+w,y+1,2)}C_(dk_(b,.55),X,y-H,79,H);C_(b,X+1,y-H+1,77,H-2);C_(lt_(b,.4),X+1,y-H+1,77,2);C_(dk_(b,.25),X+1,y-5,77,3);C_(m.t1,X+1,y-13,77,4);C_(m.t2,X+1,y-9,77,1);C_(m.t1,X+1,y-H+3,77,2);
   for(const d of[13,39,65]){if(d<65||1){for(const e of[-13,8]){const wx=X+d+e;if(wx>X+1&&wx+8<X+78){C_(0x20242e,wx,y-H+7,8,11);C_(win,wx+1,y-H+8,6,9);if(hs(k,d,e+c)%3){C_([0x4a3024,0x2a2020,0x8a5a34][hs(k,d)%3],wx+2,y-H+11,4,3);C_([0xe8b890,0xb07a50][hs(d,e)%2],wx+2,y-H+13,4,4)}}}}
@@ -5135,16 +6449,15 @@ const lineBar=(o,i,d,u=0)=>{const n=o.length-1,x0=12,wd=136,mc=metroC(cityOf(o[0
 const plView=()=>{const q=PL,c=cityOf(q.s),A=plPh(-1),B=plPh(1),L=LITE;LITE=1;cls();const cx=clamp(Math.round(q.x-80),0,PW-W);OX=cx;OY=0;plBack(q.s);if(A&&A.op!==undefined)plTrain(c,40+A.x,88,A.op);plFront(q.s);
  for(let i=0;i<5;i++){const r=hs(q.s,i,88);if(COL)P=WHITE();person(r%12,60+(r>>4)%230,PY-1-(i%2)*4,0,(r>>9)%2)}
  if(COL)BC=dude(0,1);blit(guy([0,1,0,2][(q.a|0)%4]),q.x-4,PY-14,q.f<0);BC=null;if(B&&B.op!==undefined)plTrain(c,40+B.x,137,B.op);
- // hanging boards: which train goes where
- const o=q.o,sg=(x,y,t,z,far)=>{const s=(far?'^ ':'~ ')+t+(z&&z.w?' '+z.w+'S':z&&z.st?' NOW':''),w=tw(s)+6;x=clamp(x-(w>>1),cx+1,cx+W-w-1);if(COL)P=flat(0xffd64a,0x10131c,1);rect(x,y,w,9,0);if(!COL)box(x,y,w,9);text(s,x+3,y+2)};
- if(A)sg(cx+80,32,stName(o[0]),A,1);if(B)sg(cx+80,42,stName(o[o.length-1]),B,0);
- {const n=stName(q.s),w=tw(n)+8;for(const x of[60,190]){if(COL)P=flat(0xffffff,metroC(c),1);rect(x,21,w,9,0);if(!COL)box(x,21,w,9);text(n,x+4,23)}}
+ // when the next trains come: far track on the left, near track on the right. The bar above says where they go
+ const o=q.o,sg=(l,z,far)=>{const s=(far?'^ ':'~ ')+(z.w?z.w+'S':z.st?'NOW':'...'),w=tw(s)+6,x=l?cx+1:cx+W-w-1;if(COL)P=flat(0xffd64a,0x10131c,1);rect(x,19,w,9,0);if(!COL)box(x,19,w,9);text(s,x+3,21)};
+ if(A)sg(1,A,1);if(B)sg(0,B,0);
  const oa=A&&A.op>5&&q.x>38&&q.x<284,ob=B&&B.op>5&&q.x>38&&q.x<284,t=q.x<34?'EXIT':oa&&ob?'UP: FAR   DOWN: NEAR':oa?'GET IN: TO '+stName(o[0]):ob?'GET IN: TO '+stName(o[o.length-1]):0;if(t&&!fade){const h=tw(t)/2+4;label(t,clamp(q.x,cx+h,cx+W-h),PY-27,1)}
  lineBar(o,q.i,0);LITE=L;OX=OY=0};
-const rideView=()=>{const r=RD,c=cityOf(r.o[0]),m=MSTY[c],L=LITE,u=r.st?0:r.n/LEG,ez=clamp(u-Math.sin(u*2*Math.PI)/(2*Math.PI)*.9,0,1),D=ez*900,open=m.ce==='G';LITE=1;OX=OY=0;cls();const wob=!r.st&&T%8<2?1:0;
+const rideView=()=>{const r=RD,c=cityOf(r.o[0]),m=MSTY[c],L=LITE,u=r.st?0:r.n/LEG,ez=clamp(u-Math.sin(u*2*Math.PI)/(2*Math.PI)*.9,0,1),D=ez*900,open=lookOf(r.o[r.i]).ce==='G';LITE=1;OX=OY=0;cls();const wob=!r.st&&T%8<2?1:0;
  // outside the windows: the tunnel or the city, then the station
  C_(open?0x8ac4ec:0x0c0e16,0,18,W,84);if(open)for(let i=0;i<16;i++){const x=((i*24-r.d*D*.4)%384+384)%384-30,h=14+hs(i,c)%30;C_(0x8aa0b4,x,78-h,20,h+6)}else for(let i=0;i<6;i++){const x=((i*60-r.d*D*2)%360+360)%360-40;C_(0xffe49a,x,34,14,2);C_(0x24202c,x+30,18,3,84)}
- const sp=(k,s)=>{const X=80+k*r.d;if(X<-170||X>330)return;C_(m.wc,X-150,26,300,60);C_(lt_(m.wc,.3),X-150,26,300,3);const n=stName(s),w=tw(n)+8;for(const a of[-90,0,90]){if(COL)P=flat(0xffffff,metroC(c),1);rect(X+a-(w>>1),40,w,10,0);if(!COL)box(X+a-(w>>1),40,w,10);text(n,Math.round(X+a-(w>>1)+4),42)}};
+ const sp=(k,s)=>{const X=80+k*r.d;if(X<-170||X>330)return;const q=lookOf(s);C_(q.cc,X-150,18,300,10);C_(q.wc,X-150,28,300,58);C_(lt_(q.wc,.3),X-150,28,300,2);C_(q.ac,X-150,53,300,3);if(q.mo)[-120,-60,60,120].forEach((d,i)=>mot(q.mo[i%q.mo.length],Math.round(X+d*1.0)-9,31));const n=stName(s),w=tw(n)+8;for(const a of[-90,0,90]){if(COL)P=flat(0xffffff,metroC(c),1);rect(X+a-(w>>1),40,w,10,0);if(!COL)box(X+a-(w>>1),40,w,10);text(n,Math.round(X+a-(w>>1)+4),42)}};
  if(r.st)sp(0,r.o[r.i]);else{sp(-D,r.o[r.i]);sp(900-D,r.o[r.i+r.d])}
  // the car
  const b=m.tb,iw=lt_(mx(b,0xe8e4dc,.6),.2);C_(iw,0,18,W,10+wob);C_(0xfff8e0,10,21+wob,140,3);C_(iw,0,60+wob,W,48);C_(m.t1,0,60+wob,W,2);for(const x of[0,46,106,152])C_(iw,x,24,x===46||x===106?10:8,40);const dop=r.st?clamp(Math.min(r.n-6,STOPT-6-r.n)/2,0,9):0;
@@ -5252,7 +6565,48 @@ const akiRoom=(b,f,y)=>{const col=(c,d)=>{if(COL)P=mk(c,mx(c,0x181024,.45),null)
   col(0xf06aa8);box(178,y-30,17,30);Nb(0xd8f0ff,180,y-27,13,14,0);for(let k=0;k<5;k++)Nb([0xffa0c0,0xa0e0ff,0xffe07a][k%3],181+k*2.4,y-16+(k%2),3,3);{const q=184+Math.round(Math.sin(T*.03)*4);Nb(0x8a92a0,q,y-27,1,5);Nb(0x8a92a0,q-1,y-22,1,2);Nb(0x8a92a0,q+1,y-22,1,2)}neonS('PLAY',30,y-42,0xd8203a,0xffffff);neonS(['HI SCORE','CRANE GAMES','FIGHTERS','RACING'][f%4],130,y-42,0x2a2a8a,0x6af0ff)}
  else if(b.th==='toys'){for(const[x,w]of[[32,42],[122,70]]){col(0x8a6a4a);box(x,y-34,w,34);for(let j=0;j<3;j++){rect(x,y-24+j*11,w,1);for(let i=0;i<w-6;i+=7){const k=hs(i,j,f+x)%6,X=x+3+i,Y=y-25+j*11;if(k<3){Nb([0xf06a9a,0x4a8af0,0xf0c83a][k],X+1,Y-7,3,2);Nb(0xffe0c8,X+1,Y-5,3,2,0);Nb([0xe83a4a,0x3aa86a,0x6a4ac0][(k+j)%3],X,Y-3,5,3)}else if(k<5){Nb([0xd8dce8,0x5a6ae0][k-3],X+1,Y-8,3,3);Nb(0xff4a3a,X+2,Y-7,1,1,0);Nb([0x3a4a8a,0xe04a3a][k-3],X,Y-5,5,3);Nb(0xe8e8f0,X+1,Y-2,1,2);Nb(0xe8e8f0,X+3,Y-2,1,2)}else Nb(0x9ae0a0,X,Y-6,5,6)}}}neonS(b.key==='akret'?['CARTRIDGES','CONSOLES','HANDHELDS'][f%3]:['FIGURES','ROBOTS','RADIO PARTS'][f%3],132,y-44,0x2a5ae0,0xffffff)}
  else{for(const x of[34,56,126,172]){col(0xfff4f8);box(x,y-10,16,3);rect(x+7,y-7,2,7);Nb(0xf08ab0,x+2,y-12,4,2);Nb(0xffffff,x+10,y-13,3,3);col(0xe87aa0);rect(x-4,y-8,3,8);rect(x-4,y-14,1,7)}for(const[x,k]of[[60,2],[176,7]])person(k,x-8,y-1,0,x>99);for(let i=0;i<9;i++)Nb(i%2?0xffc0d8:0xffffff,30+i*5,y-43+Math.round(Math.sin(i)*1.5),3,3);neonS('MOE MOE KYUN',126,y-42,0xf0508a,0xffffff)}};
-let last=0,acc=0;const loop=t=>{acc=Math.min(100,acc+t-(last||t));last=t;while(acc>=16.6){step();for(const k in hit)delete hit[k];acc-=16.6}draw();requestAnimationFrame(loop)};
+// ---------- buttons for fingers, the menu, and a page that fits every screen ----------
+const $=q=>document.querySelector(q),setD=$('#set'),HTM=document.documentElement;let TOUCH=HTM.classList.contains('touch');
+const helpText=()=>{$('#help').innerHTML=(TOUCH?['<b>Arrows</b>: walk. Slide your thumb to change direction.','<b>Big button</b>: talk, enter, buy. It shows what it will do.','<b>Up</b> turns yellow at a corner or a door: press it to go there.','<b>Jobs</b>: pick work, your profession and see big goals.','<b>Map</b>: pinch to zoom, drag to move, tap a place to go there.','In a <b>list</b>: tap a line, tap it again to choose.']:['<kbd>Arrows</kbd> or <kbd>WASD</kbd> walk, <kbd>Space</kbd> jump, <kbd>E</kbd> use or talk.','<kbd>Up</kbd> at a corner turns onto the crossing road.','<kbd>J</kbd> jobs, your profession and big goals.','<kbd>M</kbd> map. Wheel or <kbd>+</kbd> <kbd>-</kbd> to zoom, drag to move.','<kbd>N</kbd> day or night, <kbd>R</kbd> season, <kbd>L</kbd> speech, <kbd>C</kbd> picture.']).concat('Trams, buses, metro and boats: wait at a stop and get in.').map(t=>'<li>'+t+'</li>').join('')};
+const padSync=()=>{const w=wantPad(con.t);if(w!==TOUCH){TOUCH=w;HTM.classList.toggle('touch',w);helpText();setCon();segSync()}};
+addEventListener('touchstart',()=>{fingers=true;padSync()},{passive:true,once:true});addEventListener('resize',()=>padSync());
+// consoles: colors, arrows and buttons. The choice is kept in this browser
+const CONS={taxi:['Taxi','cross'],pocket:['Pocket','disc'],fold:['Fold','split'],arcade:['Arcade','stick'],clear:['Clear','cross'],night:['Night','stick'],block:['Block','split'],carpet:['Carpet','cross']},PADS=['cross','split','disc','stick'];
+const con={c:'taxi',p:'cross',h:'right',t:'auto',...(()=>{try{return JSON.parse(localStorage.getItem('onebitcon'))}catch{}})()};if(!CONS[con.c])con.c='taxi';if(!PADS.includes(con.p))con.p=CONS[con.c][1];
+const setCon=()=>{HTM.dataset.con=con.c;HTM.dataset.pad=con.p;HTM.dataset.hand=con.h;$('meta[name=theme-color]').content=getComputedStyle(HTM).getPropertyValue(TOUCH?'--shell':'--page').trim();try{localStorage.setItem('onebitcon',JSON.stringify(con))}catch{}};
+for(const k in CONS){const b=document.createElement('button');b.type='button';b.dataset.c=k;b.innerHTML='<span class="mini" data-con="'+k+'"></span>'+CONS[k][0];b.onclick=()=>{con.c=k;con.p=CONS[k][1];setCon();segSync()};$('#cons').append(b)}
+const SEG={scr:[['Auto','On','Off'],()=>['auto','on','off'].indexOf(con.t),i=>{con.t=['auto','on','off'][i];setCon();padSync()}],pad:[['Cross','Keys','Disc','Stick'],()=>PADS.indexOf(con.p),i=>{con.p=PADS[i];setCon()}],hand:[['Right','Left'],()=>con.h==='left'?1:0,i=>{con.h=i?'left':'right';setCon()}],ver:[['1-bit','2-bit','3-bit','4-bit','8-bit','16-bit','32-bit','HD'],()=>VER,i=>setVer(i,1)],pal:[PALS.map(p=>p[0]),()=>tint?-1:pal,i=>setLook(i)],sea:[['Spring','Summer','Autumn','Winter'],()=>S.sea,i=>setSea(i)],day:[['Day','Night'],()=>isDay()?0:1,i=>{if((isDay()?0:1)!==i)flipDay()}],loc:[['English','Local'],()=>S.loc?1:0,i=>{if((S.loc?1:0)!==i)flipLoc()}],snd:[['On','Off'],()=>sound?0:1,i=>{if((sound?0:1)!==i)$('#snd').click()}]};
+const segSync=()=>{for(const k in SEG)document.querySelectorAll('[data-s='+k+'] button').forEach((b,i)=>b.setAttribute('aria-pressed',i===SEG[k][1]()));document.querySelectorAll('#cons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===con.c));document.querySelectorAll('.touchonly').forEach(b=>b.hidden=!TOUCH);$('#tintrow').hidden=VER>0;$('#fs').textContent=document.fullscreenElement?'Leave full screen':'Full screen'};
+for(const k in SEG){const h=$('[data-s='+k+']');SEG[k][0].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{SEG[k][2](i);save();segSync()};h.append(b)})}
+helpText();setCon();$('#vno').textContent='Version '+VERSION+'.';tintI.addEventListener('input',segSync);
+const relAll=()=>{for(const k in K)K[k]=0;document.querySelectorAll('.on').forEach(b=>b.classList.remove('on'))};
+$('#menu').onclick=()=>{relAll();wake();segSync();setD.showModal();setD.scrollTop=0};$('#setx').onclick=()=>setD.close();
+setD.addEventListener('close',()=>cv.focus());setD.addEventListener('click',e=>{if(e.target===setD)setD.close()});setD.addEventListener('keydown',e=>e.stopPropagation());
+if(document.fullscreenEnabled&&HTM.requestFullscreen){$('#fsrow').hidden=false;$('#fs').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():HTM.requestFullscreen({navigationUI:'hide'});p?.then?.(segSync,()=>{});setD.close()}}
+$('#upd').onclick=async()=>{save();$('#upd').textContent='Loading...';try{await fetch(location.href,{cache:'reload'})}catch{}location.reload()};
+for(const t of['contextmenu','gesturestart'])document.addEventListener(t,e=>{if(TOUCH&&!setD.open)e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){relAll();save()}});
+// the cross: one thumb can slide from one direction to the next. Left and right get more room, so nobody turns a corner by accident
+{const D=$('.d'),B=Object.fromEntries([...D.querySelectorAll('[data-d]')].map(b=>[b.dataset.d,b]));let id=null,cur=null;
+ const set=k=>{if(k===cur)return;if(cur){K[cur]=0;B[cur].classList.remove('on')}cur=k;if(k){B[k].classList.add('on');down(k)}},
+  at=e=>{const q=D.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*2-1,y=(e.clientY-q.top)/q.height*2-1,kn=42/Math.max(1,Math.hypot(x,y));D.style.setProperty('--sx',x*kn|0);D.style.setProperty('--sy',y*kn|0);const a=Math.abs(x),b=Math.abs(y);if(Math.hypot(x,y)<.16)return cur;return b>a*(cur==='up'||cur==='down'?.95:1.3)?y<0?'up':'down':x<0?'left':'right'};
+ D.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;D.setPointerCapture?.(id);cur=null;set(at(e))});D.addEventListener('pointermove',e=>{if(e.pointerId===id)set(at(e))});
+ for(const t of['pointerup','pointercancel','lostpointercapture'])D.addEventListener(t,e=>{if(e.pointerId===id){set(null);id=null;D.style.removeProperty('--sx');D.style.removeProperty('--sy')}});
+ for(const k in B)B[k].addEventListener('click',e=>{if(e.detail===0)hit[k]=1})}
+// lists: drag to scroll, tap to pick, tap again to choose
+{let L=null;cv.addEventListener('pointerdown',e=>{L=mode==='list'&&!dlg?{y:cpos(e)[1],s:lsel,m:0}:null});
+ cv.addEventListener('pointermove',e=>{if(!L||mode!=='list')return;const d=cpos(e)[1]-L.y;if(Math.abs(d)>5)L.m=1;if(L.m)lsel=clamp(L.s-Math.round(d/9),0,LM.items.length-1)});
+ cv.addEventListener('pointerup',e=>{if(!L||L.m||mode!=='list'){L=null;return}L=null;const n=LM.items.length,o=clamp(lsel-5,0,Math.max(0,n-11)),i=Math.floor((cpos(e)[1]-11)/9);if(i<0||i>10||o+i>=n)return;if(o+i===lsel)hit.act=1;else{lsel=o+i;beep(400,.04)}})}
+// held arrows run through lists and maps
+const HELD={};const uiKeys=()=>{for(const k of['up','down','left','right']){HELD[k]=K[k]?(HELD[k]|0)+1:0;if(HELD[k]>24&&HELD[k]%6===0&&'list map globe'.includes(mode))hit[k]=1}};
+// the buttons say what they do right now
+const UIL={},lab=(q,t,idle)=>{const id=t+(idle?1:0);if(UIL[q]===id)return;UIL[q]=id;const b=$(q);b.textContent=t;b.classList.toggle('idle',!!idle)};
+const short=t=>{t=t.replace(/[\^~<>]/g,'').split(':')[0].trim()||'Use';if(t.length<=8)return t;const w=t.split(' ');return w[0].length<4&&w[1]&&w[1].length<7?w[0]+' '+w[1]:w[0]},cap=t=>t[0].toUpperCase()+t.slice(1).toLowerCase();
+const uiTick=()=>{let a='Use',j='Jump',m='Map',ai=0,up=0,dn=0;const pl=mode==='play';
+ if(mode==='title'){a='Start'}else if(dlg){a='Next'}else if(pl){const L=work||fade?[]:spots(),s=L[0];up=L.some(q=>q.up);dn=L.some(q=>q.down);if(s&&s.act&&s.t)a=cap(short(String(s.t)));else ai=1}
+ else{m='Back';const Q={list:['Choose','Choose'],map:['Go','Zoom'],globe:['Fly','View'],plat:['Get in','Jump'],ride:['Get out','Faster']}[mode]||['Skip','Skip'];[a,j]=Q}
+ lab('.a',a,ai);lab('.j',j);lab('[data-k=map]',m);lab('[data-k=book]','Jobs',!pl);$('.d .u').classList.toggle('hint',!!up);$('.d .n').classList.toggle('hint',!!dn)};
+let last=0,acc=0,uiN=0;const loop=t=>{if(setD.open){last=t;draw();requestAnimationFrame(loop);return}if(++uiN%6===0)uiTick();acc=Math.min(100,acc+t-(last||t));last=t;while(acc>=16.6){step();for(const k in hit)delete hit[k];acc-=16.6}draw();requestAnimationFrame(loop)};
 railInit();for(const k of['mount','field'])0;
 const start=d=>{let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem(key))}catch{}o=load(o);if(o)S=o;S.ride=null;if(S.job&&!JOBS[S.job.id])S.job=null;if(S.job&&S.job.q[S.job.i]?.a==='g')fol={x:S.x};setHU();for(const m of SIGHTS)if(S.got['s:'+m.key])S.got['c'+cityOf(m.s)]=1;if(d&&d.mode==='play')mode='play';flock();requestAnimationFrame(loop)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,mode}));
