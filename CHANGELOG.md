@@ -2,6 +2,30 @@
 
 The version number is also on the start screen of the game, in the top right corner.
 
+## 2.5.2 (25 December 2026)
+
+- City map: the clear, connected street grid is back, now lying on the real coast and rivers and turned like the real city
+- The map always names your street and the nearest cross street
+- New York, Baku and Beijing use their own drawn maps again
+
+## 2.5.1 (25 December 2026)
+
+- Phone: holding a button no longer starts text selection or the copy bubble
+
+## 2.5 (25 December 2026)
+
+- Real city maps: true coast, rivers and big roads
+- City map: two closer zoom steps
+- Map data (c) OpenStreetMap contributors (ODbL), coasts from GSHHG
+
+## 2.4 (25 December 2026)
+
+- 15 new cities: Miami, Venice, Antalya, Dublin, Gdansk, Batumi, Sevastopol, Monaco, Vancouver, Seattle, Port-au-Prince, Havana, Reykjavik, Colombo and Male
+- Cruises between port cities, along sea lanes based on real routes. Walk on the deck while you sail
+- High-speed trains, separate from the normal trains
+- World map: one smooth zoom from the coast out to a globe
+- Browser version only. Old saves still work
+
 ## 2.1 (24 December 2026)
 
 - Nintendo 3DS version: `.cia` and `.3dsx`, in stereo 3D, with the map on the touch screen
